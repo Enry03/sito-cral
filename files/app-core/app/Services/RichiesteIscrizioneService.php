@@ -54,11 +54,18 @@ class RichiesteIscrizioneService
                 $utente->numero_tessera = $numeroTessera;
             }
 
+            // La tessera si attiva solo con la quota incassata (se c'è una quota da pagare).
+            $daPagare = User::quotaTessera() > 0;
+
+            if ($daPagare && ! $quotaPagata && ! $utente->quota_pagata) {
+                throw new OperazioneNonConsentita('La tessera si attiva solo dopo aver verificato il pagamento della quota: quando l\'hai incassata, accetta la richiesta spuntando "Ho verificato che la quota di tessera è stata incassata".');
+            }
+
             $utente->ruolo = 'socio';
             $utente->stato_iscrizione = 'attivo';
             $utente->richiede_tessera = false;
 
-            if ($quotaPagata && ! $utente->quota_pagata) {
+            if (! $utente->quota_pagata) {
                 $utente->quota_pagata = true;
                 $utente->quota_pagata_il = now();
             }

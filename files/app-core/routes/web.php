@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AccountController;
+use App\Http\Controllers\AllegatoAttivitaController;
 use App\Http\Controllers\AttivitaController;
 use App\Http\Controllers\ConvenzioneController;
 use App\Http\Controllers\DocumentoController;
@@ -12,6 +13,7 @@ use App\Http\Controllers\PagamentoTesseraController;
 use App\Http\Controllers\PaypalIpnController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RichiestaSocioController;
+use App\Http\Controllers\SegnalazioneController;
 use App\Http\Controllers\TesseraVerificaController;
 use Illuminate\Support\Facades\Route;
 
@@ -36,6 +38,10 @@ Route::get('/foto/album/{album}', [FotoController::class, 'album'])->name('foto.
 // tessera (il controllo è nel controller: gli altri vedono come ottenere l'accesso).
 Route::get('/convenzioni', [ConvenzioneController::class, 'index'])->name('convenzioni.index');
 Route::get('/convenzioni/{slug}', [ConvenzioneController::class, 'show'])->name('convenzioni.show');
+
+// Segnalazioni al CRAL: aperte a tutti, anche senza account (con limite di invii).
+Route::get('/segnala', [SegnalazioneController::class, 'create'])->name('segnalazioni.create');
+Route::post('/segnala', [SegnalazioneController::class, 'store'])->middleware('throttle:5,10')->name('segnalazioni.store');
 
 // Notifica automatica di PayPal: arriva da PayPal, non da un utente (niente login né CSRF).
 Route::post('/paypal/ipn', PaypalIpnController::class)->middleware('throttle:60,1')->name('paypal.ipn');
@@ -76,9 +82,15 @@ Route::middleware(['auth'])->group(function () {
 
 // Utenti con account approvato (iscritti e soci).
 Route::middleware(['auth', 'socio.attivo'])->group(function () {
+    // "La mia area" e "Il mio account" sono una pagina sola: il vecchio indirizzo ci porta lì
+    // (gli avvisi da mostrare restano, anche dopo il passaggio).
     Route::get('/dashboard', function () {
-        return view('dashboard');
+        session()->reflash();
+
+        return redirect()->route('account.show');
     })->name('dashboard');
+
+    Route::get('/account', [AccountController::class, 'show'])->name('account.show');
 
     // Catalogo della libreria: visibile a iscritti e soci, non agli ospiti.
     Route::prefix('libreria')->name('libreria.')->group(function () {
@@ -96,6 +108,12 @@ Route::middleware(['auth', 'socio.attivo'])->group(function () {
     Route::post('/attivita/{slug}/partecipa', [AttivitaController::class, 'partecipa'])
         ->middleware('throttle:20,1')
         ->name('attivita.partecipa');
+    // Documenti allegati alle attività (PDF, Word): solo per chi ha un account approvato.
+    Route::get('/attivita/{slug}/allegati/{allegato}', [AllegatoAttivitaController::class, 'download'])
+        ->whereNumber('allegato')
+        ->middleware('throttle:60,1')
+        ->name('attivita.allegato');
+
     Route::put('/attivita/{slug}/risposte', [AttivitaController::class, 'aggiornaRisposte'])
         ->middleware('throttle:20,1')
         ->name('attivita.risposte');
@@ -124,7 +142,6 @@ Route::middleware(['auth', 'socio.attivo'])->group(function () {
 
 // Soci CRAL con tessera.
 Route::middleware(['auth', 'socio.attivo', 'socio.tessera'])->group(function () {
-    Route::get('/account', [AccountController::class, 'show'])->name('account.show');
     Route::get('/account/tessera.jpg', [AccountController::class, 'tessera'])->name('account.tessera');
 
     Route::get('/documenti', [DocumentoController::class, 'index'])->name('documenti.index');

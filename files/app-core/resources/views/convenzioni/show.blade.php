@@ -1,4 +1,4 @@
-<x-public-layout :title="$convenzione->nome.' — Convenzioni CRAL'" :description="\Illuminate\Support\Str::limit($convenzione->convenzione.'. '.$convenzione->descrizione, 150)">
+<x-public-layout :title="$convenzione->nome.' — Convenzioni CRAL'" :description="\Illuminate\Support\Str::limit($convenzione->convenzione.'. '.\App\Support\HtmlSicuro::testo($convenzione->descrizione), 150)">
     <x-page-hero tone="navy" kicker="Convenzione" :title="$convenzione->nome" :subtitle="$convenzione->convenzione"
         :back="route('convenzioni.index')" backLabel="Tutte le convenzioni">
         @if($convenzione->sitoWebUrl())
@@ -15,8 +15,8 @@
             <p class="mt-1 font-display text-2xl font-bold leading-snug tracking-tight sm:text-3xl">{{ $convenzione->convenzione }}</p>
         </div>
 
-        @if($convenzione->descrizione)
-            <div class="mt-10 whitespace-pre-line text-lg leading-relaxed text-cral-navy/90" data-reveal>{{ $convenzione->descrizione }}</div>
+        @if(filled($descrizione = \App\Support\HtmlSicuro::pulisci($convenzione->descrizione)))
+            <div class="prose-cral mt-10" data-reveal>{!! $descrizione !!}</div>
         @endif
 
         @if($convenzione->immaginiUrl())
@@ -42,6 +42,6 @@
             </div>
         @endif
 
-        <p class="mt-12 text-sm text-cral-navy-soft" data-reveal>Per usufruire della convenzione fai riferimento al tuo numero di tessera CRAL: lo trovi nella tua area, sotto «Il mio account», insieme al codice di verifica.</p>
+        <p class="mt-12 text-sm text-cral-navy-soft" data-reveal>Per usufruire della convenzione fai riferimento al tuo numero di tessera CRAL: lo trovi nella pagina «Il mio account», insieme al codice di verifica.</p>
     </section>
 </x-public-layout>

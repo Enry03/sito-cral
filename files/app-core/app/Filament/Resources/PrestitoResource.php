@@ -58,7 +58,7 @@ class PrestitoResource extends Resource
                     ->label('Socio')
                     ->options(fn () => User::query()
                         ->where('stato_iscrizione', 'attivo')
-                        ->where(fn ($q) => $q->where('ruolo', 'admin')->orWhere(fn ($q) => $q->where('ruolo', 'socio')->whereNotNull('numero_tessera')))
+                        ->where(fn ($q) => $q->where('ruolo', 'admin')->orWhere(fn ($q) => $q->where('ruolo', 'socio')->whereNotNull('numero_tessera')->where('quota_pagata', true)))
                         ->orderBy('name')
                         ->get()
                         ->mapWithKeys(fn (User $u) => [$u->id => $u->name.($u->numero_tessera ? ' ('.$u->numero_tessera.')' : '')]))
@@ -71,7 +71,7 @@ class PrestitoResource extends Resource
                         ->orderBy('titolo')
                         ->get()
                         ->filter(fn (Libro $l) => $l->isDisponibile())
-                        ->mapWithKeys(fn (Libro $l) => [$l->id => $l->titolo.($l->autore ? ' — '.$l->autore : '')]))
+                        ->mapWithKeys(fn (Libro $l) => [$l->id => ($l->posizione ? '['.$l->posizione.'] ' : '').$l->titolo.($l->autore ? ' — '.$l->autore : '')]))
                     ->helperText('Sono elencati solo i libri con almeno una copia disponibile.')
                     ->searchable()
                     ->required(),
@@ -113,10 +113,16 @@ class PrestitoResource extends Resource
                     ->label('Libro')
                     ->searchable()
                     ->wrap(),
+                Tables\Columns\TextColumn::make('libro.posizione')
+                    ->label('Posizione')
+                    ->badge()
+                    ->color('gray')
+                    ->placeholder('—')
+                    ->searchable(),
                 Tables\Columns\TextColumn::make('libro_codice')
                     ->label('Codice')
                     ->searchable()
-                    ->toggleable(),
+                    ->toggleable(isToggledHiddenByDefault: true),
                 Tables\Columns\TextColumn::make('scadenza')
                     ->label('Scadenza')
                     ->date('d/m/Y')

@@ -1,5 +1,5 @@
 <x-public-layout title="Documenti — CRAL">
-    <x-page-hero kicker="La mia area" title="Documenti" subtitle="I documenti caricati dall'associazione, riservati ai soci." />
+    <x-page-hero kicker="Il mio account" title="Documenti" subtitle="I documenti caricati dall'associazione, riservati ai soci." />
 
     <div class="container-x max-w-4xl pb-24 sm:pb-32">
         @if($documenti->isEmpty())

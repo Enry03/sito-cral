@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources;
 
+use App\Filament\Forms\Components\EditorTesto;
 use App\Filament\Resources\ConvenzioneResource\Pages;
 use App\Filament\Support\FotoUpload;
 use App\Models\Convenzione;
@@ -58,11 +59,9 @@ class ConvenzioneResource extends Resource
                             ->required()
                             ->maxLength(255)
                             ->columnSpanFull(),
-                        Forms\Components\Textarea::make('descrizione')
+                        EditorTesto::make('descrizione')
                             ->label('Descrizione')
-                            ->helperText('Come si usa la convenzione, condizioni, orari, dove si trova il negozio...')
-                            ->rows(6)
-                            ->maxLength(5000)
+                            ->helperText('Come si usa la convenzione, condizioni, orari, dove si trova il negozio... Puoi usare grassetto, corsivo, dimensioni del testo, elenchi e tabelle (es. listino sconti).')
                             ->columnSpanFull(),
                         Forms\Components\TextInput::make('sito_web')
                             ->label('Collegamento al sito web')

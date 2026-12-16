@@ -151,7 +151,7 @@ class RichiestaResource extends Resource
                     ->color('success')
                     ->modalHeading(fn (User $record): string => 'Accetta: '.$record->richiestaLabel())
                     ->modalDescription(fn (User $record): string => $record->chiedeTessera()
-                        ? "{$record->name} diventa socio CRAL: la tessera con il suo nome compare nella sua area e gli arriva via email."
+                        ? "{$record->name} diventa socio CRAL: la tessera con il suo nome compare nella sua area e gli arriva via email. Si accetta solo dopo aver verificato che la quota è stata incassata."
                         : "{$record->name} potrà accedere al sito e riceve una email di conferma.")
                     ->modalSubmitActionLabel('Accetta')
                     ->form(fn (User $record): array => $record->chiedeTessera() ? [
@@ -167,6 +167,9 @@ class RichiestaResource extends Resource
                             // Preimpostata solo se l'incasso è già certo (PayPal l'ha confermato): se la
                             // persona dice soltanto di aver pagato, è l'amministratore a spuntarla dopo il controllo.
                             ->default((bool) $record->quota_pagata)
+                            // Senza pagamento verificato la tessera non si attiva (se c'è una quota).
+                            ->accepted(fn (): bool => User::quotaTessera() > 0)
+                            ->validationMessages(['accepted' => 'La tessera si attiva solo con la quota incassata: verifica il pagamento prima di accettare.'])
                             ->helperText(match (true) {
                                 $record->pagatoConPaypal() => 'PayPal ha confermato il pagamento il '.$record->quota_pagata_il?->format('d/m/Y').' (operazione '.$record->paypal_txn_id.').',
                                 $record->pagamento_dichiarato_il !== null => 'Ha segnalato il pagamento ('.($record->metodo_pagamento === 'bonifico' ? 'bonifico' : 'PayPal').') il '.$record->pagamento_dichiarato_il->format('d/m/Y').': verifica l\'incasso sul '.($record->metodo_pagamento === 'bonifico' ? 'conto bancario.' : 'tuo conto PayPal.'),

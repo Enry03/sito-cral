@@ -11,9 +11,10 @@ use Illuminate\Support\Facades\Auth;
 class AccountController extends Controller
 {
     /**
-     * Dati del socio, la sua tessera e il codice di verifica. La tessera compare
-     * solo qui, dopo che l'amministratore ha approvato l'iscrizione, ed è sempre
-     * quella di chi ha fatto l'accesso: nessuna immagine "vuota" è raggiungibile.
+     * "Il mio account": la pagina personale di chi ha un account approvato, con le
+     * scorciatoie alle sezioni del sito, i dati e (per i soci) la tessera con il
+     * codice di verifica. La tessera compare solo dopo l'approvazione e il pagamento
+     * verificato della quota, ed è sempre quella di chi ha fatto l'accesso.
      */
     public function show()
     {
@@ -21,7 +22,7 @@ class AccountController extends Controller
 
         $qrDataUri = null;
 
-        if ($user->numero_tessera) {
+        if ($user->isSocioCral() && $user->numero_tessera) {
             $qrCode = new QrCode(data: route('tessera.verifica', $user->numero_tessera));
             $writer = new SvgWriter();
             $qrDataUri = $writer->write($qrCode)->getDataUri();

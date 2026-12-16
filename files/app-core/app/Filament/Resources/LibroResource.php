@@ -59,6 +59,15 @@ class LibroResource extends Resource
                             ->helperText('Il codice con cui il libro è catalogato dal CRAL (facoltativo, deve essere unico).')
                             ->maxLength(255)
                             ->unique(ignoreRecord: true),
+                        Forms\Components\TextInput::make('posizione')
+                            ->label('Posizione (codice CRAL sul libro)')
+                            ->placeholder('Es. CRAL-0001')
+                            ->helperText('L\'identificativo CRAL da scrivere o incollare sul libro, nello stesso formato della tessera. Per un libro nuovo ti proponiamo il successivo libero.')
+                            ->default(fn (): string => Libro::prossimaPosizione())
+                            ->maxLength(50)
+                            ->unique(ignoreRecord: true)
+                            ->validationMessages(['unique' => 'Questo codice è già usato per un altro libro.'])
+                            ->dehydrateStateUsing(fn (?string $state): ?string => filled($state) ? mb_strtoupper(trim($state)) : null),
                         Forms\Components\TextInput::make('copie_totali')
                             ->label('Copie possedute')
                             ->numeric()
@@ -96,9 +105,16 @@ class LibroResource extends Resource
                     ->label('ISBN')
                     ->searchable()
                     ->toggleable(isToggledHiddenByDefault: true),
+                Tables\Columns\TextColumn::make('posizione')
+                    ->label('Posizione')
+                    ->badge()
+                    ->color('gray')
+                    ->placeholder('—')
+                    ->searchable()
+                    ->sortable(),
                 Tables\Columns\TextColumn::make('codice')
                     ->searchable()
-                    ->toggleable(),
+                    ->toggleable(isToggledHiddenByDefault: true),
                 Tables\Columns\TextColumn::make('copie')
                     ->label('Disponibili')
                     ->state(fn (Libro $record): string => $record->copieDisponibili().' / '.$record->copie_totali)

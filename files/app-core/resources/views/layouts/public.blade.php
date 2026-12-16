@@ -21,14 +21,15 @@
             $navItems[] = ['href' => route('libreria.index'), 'label' => 'Libreria', 'active' => request()->routeIs('libreria.*')];
         }
 
+        $navItems[] = ['href' => route('segnalazioni.create'), 'label' => 'Segnala', 'active' => request()->routeIs('segnalazioni.*')];
+
         $menuUtente = [];
 
         if ($utente) {
             if ($utente->haAccessoSito()) {
-                $menuUtente[] = ['href' => route('dashboard'), 'label' => 'La mia area'];
+                $menuUtente[] = ['href' => route('account.show'), 'label' => 'Il mio account'];
 
                 if ($utente->isSocioCral()) {
-                    $menuUtente[] = ['href' => route('account.show'), 'label' => 'Il mio account'];
                     $menuUtente[] = ['href' => route('libreria.prestiti'), 'label' => 'I miei prestiti'];
                     $menuUtente[] = ['href' => route('documenti.index'), 'label' => 'Documenti'];
                 }
@@ -152,7 +153,8 @@
                 <h2 class="font-display text-base font-bold text-white">Soci</h2>
                 <ul class="mt-4 space-y-3 text-[0.95rem] text-white/70">
                     <li><a href="{{ route('login') }}" class="transition hover:text-white">Accedi</a></li>
-                    <li><a href="{{ route('dashboard') }}" class="transition hover:text-white">Area riservata</a></li>
+                    <li><a href="{{ route('account.show') }}" class="transition hover:text-white">Il mio account</a></li>
+                    <li><a href="{{ route('segnalazioni.create') }}" class="transition hover:text-white">Fai una segnalazione</a></li>
                 </ul>
             </div>
             <div>

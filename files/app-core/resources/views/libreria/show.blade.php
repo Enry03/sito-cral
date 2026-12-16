@@ -23,6 +23,9 @@
                 @if($libro->isbn)
                     <div><dt class="text-sm font-semibold text-cral-navy-soft">ISBN</dt><dd class="mt-0.5 font-semibold">{{ $libro->isbn }}</dd></div>
                 @endif
+                @if($libro->posizione)
+                    <div><dt class="text-sm font-semibold text-cral-navy-soft">Posizione</dt><dd class="mt-0.5"><span class="chip chip-red">{{ $libro->posizione }}</span></dd></div>
+                @endif
                 @if($libro->codice)
                     <div><dt class="text-sm font-semibold text-cral-navy-soft">Codice</dt><dd class="mt-0.5 font-semibold">{{ $libro->codice }}</dd></div>
                 @endif

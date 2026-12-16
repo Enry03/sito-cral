@@ -4,7 +4,7 @@
 @endphp
 
 <x-public-layout title="Diventa socio CRAL">
-    <x-page-hero kicker="La mia area" title="Diventa socio CRAL"
+    <x-page-hero kicker="Il mio account" title="Diventa socio CRAL"
         subtitle="Con la tessera accedi alle convenzioni, ti iscrivi alle attività e prendi in prestito i libri." tone="navy" />
 
     <div class="container-x -mt-2 max-w-3xl pb-24 sm:pb-32">
@@ -25,7 +25,7 @@
 
             <x-tessera-pagamento :utente="$utente" class="mt-6" data-reveal />
 
-            <a href="{{ route('dashboard') }}" class="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-cral-navy-soft transition hover:text-cral-red">&larr; Torna alla tua area</a>
+            <a href="{{ route('account.show') }}" class="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-cral-navy-soft transition hover:text-cral-red">&larr; Torna al tuo account</a>
         @else
             <section class="surface p-6 sm:p-8" data-reveal>
                 <h2 class="text-2xl font-bold tracking-tight">Completa i tuoi dati</h2>
@@ -66,7 +66,7 @@
                     </fieldset>
 
                     <div class="flex flex-wrap items-center justify-between gap-4 border-t border-cral-navy/10 pt-6">
-                        <a href="{{ route('dashboard') }}" class="text-sm font-semibold text-cral-navy-soft transition hover:text-cral-red">Annulla</a>
+                        <a href="{{ route('account.show') }}" class="text-sm font-semibold text-cral-navy-soft transition hover:text-cral-red">Annulla</a>
                         <x-primary-button class="w-full sm:w-auto">Richiedi la tessera</x-primary-button>
                     </div>
                 </form>

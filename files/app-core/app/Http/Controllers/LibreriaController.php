@@ -26,7 +26,8 @@ class LibreriaController extends Controller
                     ->where('titolo', 'like', $like)
                     ->orWhere('autore', 'like', $like)
                     ->orWhere('isbn', 'like', $like)
-                    ->orWhere('codice', 'like', $like));
+                    ->orWhere('codice', 'like', $like)
+                    ->orWhere('posizione', 'like', $like));
             })
             ->when($categoria !== '', fn ($query) => $query->where('categoria', $categoria))
             ->when($soloDisponibili, fn ($query) => $query->whereRaw(

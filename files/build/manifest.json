@@ -1,6 +1,6 @@
 {
   "resources/css/app.css": {
-    "file": "assets/app-Ds3V3zr6.css",
+    "file": "assets/app-Dx2JlYum.css",
     "src": "resources/css/app.css",
     "isEntry": true,
     "name": "app",
@@ -13,5 +13,14 @@
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true
+  },
+  "resources/js/editor-testo.js": {
+    "file": "assets/editor-testo-DMdKOxei.js",
+    "name": "editor-testo",
+    "src": "resources/js/editor-testo.js",
+    "isEntry": true,
+    "css": [
+      "assets/editor-testo-DZqx7PBX.css"
+    ]
   }
 }

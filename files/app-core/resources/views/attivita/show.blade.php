@@ -1,4 +1,4 @@
-<x-public-layout :title="$attivita->titolo.' — CRAL'" :description="\Illuminate\Support\Str::limit(strip_tags(\App\Support\HtmlSicuro::pulisci($attivita->descrizione)), 150)">
+<x-public-layout :title="$attivita->titolo.' — CRAL'" :description="\App\Support\HtmlSicuro::testo($attivita->descrizione, 150)">
 
     {{-- ===================================================== copertina --}}
     <section class="navy-bg relative isolate overflow-hidden text-white">
@@ -58,6 +58,51 @@
         <div class="prose-cral mt-10" data-reveal>
             {!! \App\Support\HtmlSicuro::pulisci($attivita->descrizione) !!}
         </div>
+
+        {{-- Documenti allegati: li scarica chi ha un account approvato; gli altri vedono che ci sono --}}
+        @if($attivita->allegati->isNotEmpty())
+            @php
+                $puoScaricare = auth()->user()?->haAccessoSito() ?? false;
+            @endphp
+            <section class="mt-12" data-reveal aria-labelledby="titolo-allegati">
+                <h2 id="titolo-allegati" class="text-2xl font-bold tracking-[-0.02em]">Documenti</h2>
+                <ul class="mt-5 divide-y divide-cral-navy/10 overflow-hidden rounded-[1.5rem] ring-1 ring-cral-navy/10">
+                    @foreach($attivita->allegati as $allegato)
+                        <li>
+                            @if($puoScaricare)
+                                <a href="{{ route('attivita.allegato', [$attivita->slug, $allegato]) }}" class="group flex items-center gap-4 px-5 py-4 transition hover:bg-cral-red-tint">
+                            @else
+                                <div class="flex items-center gap-4 px-5 py-4">
+                            @endif
+                                <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl text-xs font-bold {{ $allegato->estensione() === 'pdf' ? 'bg-cral-red text-white' : 'bg-cral-navy text-white' }}">{{ $allegato->tipoLabel() === 'Documento' ? 'DOC' : $allegato->tipoLabel() }}</span>
+                                <span class="min-w-0 flex-1">
+                                    <span class="block truncate font-semibold">{{ $allegato->titolo }}</span>
+                                    <span class="block text-sm text-cral-navy-soft">{{ $allegato->tipoLabel() }}@if($puoScaricare && $allegato->dimensioneLabel()) · {{ $allegato->dimensioneLabel() }}@endif</span>
+                                </span>
+                                @if($puoScaricare)
+                                    <span class="flex shrink-0 items-center gap-1.5 text-sm font-semibold text-cral-red">
+                                        <span class="hidden sm:inline">Scarica</span>
+                                        <svg class="h-5 w-5 transition group-hover:translate-y-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10.75 2.75a.75.75 0 00-1.5 0v8.614L6.295 8.235a.75.75 0 10-1.09 1.03l4.25 4.5a.75.75 0 001.09 0l4.25-4.5a.75.75 0 00-1.09-1.03l-2.955 3.129V2.75z"/><path d="M3.5 12.75a.75.75 0 00-1.5 0v2.5A2.75 2.75 0 004.75 18h10.5A2.75 2.75 0 0018 15.25v-2.5a.75.75 0 00-1.5 0v2.5c0 .69-.56 1.25-1.25 1.25H4.75c-.69 0-1.25-.56-1.25-1.25v-2.5z"/></svg>
+                                    </span>
+                                </a>
+                            @else
+                                    <svg class="h-5 w-5 shrink-0 text-cral-navy-soft" viewBox="0 0 20 20" fill="currentColor" aria-label="Riservato"><path fill-rule="evenodd" d="M10 1a4.5 4.5 0 00-4.5 4.5V9H5a2 2 0 00-2 2v6a2 2 0 002 2h10a2 2 0 002-2v-6a2 2 0 00-2-2h-.5V5.5A4.5 4.5 0 0010 1zm3 8V5.5a3 3 0 10-6 0V9h6z" clip-rule="evenodd"/></svg>
+                                </div>
+                            @endif
+                        </li>
+                    @endforeach
+                </ul>
+                @unless($puoScaricare)
+                    <p class="mt-3 text-sm text-cral-navy-soft">
+                        @auth
+                            Potrai scaricare i documenti appena la tua iscrizione al sito sarà approvata.
+                        @else
+                            Per scaricare i documenti <a href="{{ route('login') }}" class="font-semibold text-cral-red underline underline-offset-4">accedi</a> o <a href="{{ route('register') }}" class="font-semibold text-cral-red underline underline-offset-4">iscriviti al sito</a>.
+                        @endauth
+                    </p>
+                @endunless
+            </section>
+        @endif
 
         {{-- Iscrizione all'attività: chi ha un account approvato si iscrive da solo, subito, e poi paga la quota se c'è --}}
         @if($attivita->iscrizione_abilitata)

@@ -49,8 +49,8 @@
                         <div class="px-1 pt-5">
                             <h3 class="font-display text-xl font-bold leading-snug tracking-tight transition duration-300 group-hover:text-cral-red">{{ $item->nome }}</h3>
                             <p class="mt-2"><span class="chip bg-cral-red-tint font-semibold text-cral-red-dark">{{ $item->convenzione }}</span></p>
-                            @if($item->descrizione)
-                                <p class="mt-3 line-clamp-3 text-[0.95rem] leading-relaxed text-cral-navy-soft">{{ $item->descrizione }}</p>
+                            @if(filled($anteprima = \App\Support\HtmlSicuro::testo($item->descrizione, 220)))
+                                <p class="mt-3 line-clamp-3 text-[0.95rem] leading-relaxed text-cral-navy-soft">{{ $anteprima }}</p>
                             @endif
                         </div>
                     </a>

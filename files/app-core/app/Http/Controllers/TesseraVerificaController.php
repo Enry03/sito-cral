@@ -17,7 +17,8 @@ class TesseraVerificaController extends Controller
     {
         $socio = User::where('numero_tessera', Str::limit($numeroTessera, 30, ''))->first();
 
-        $valida = $socio && $socio->isAttivo();
+        // Valida solo se il socio è attivo e la quota risulta pagata (o è un amministratore).
+        $valida = $socio && $socio->isSocioCral();
 
         return response()
             ->view('tessera.verifica', [

@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources;
 
+use App\Filament\Forms\Components\EditorTesto;
 use App\Filament\Resources\AttivitaResource\Pages;
 use App\Filament\Resources\AttivitaResource\RelationManagers;
 use App\Filament\Support\FotoArchivio;
@@ -40,7 +41,9 @@ class AttivitaResource extends Resource
                             ->required()
                             ->maxLength(255)
                             ->columnSpanFull(),
-                        Forms\Components\RichEditor::make('descrizione')
+                        EditorTesto::make('descrizione')
+                            ->label('Descrizione')
+                            ->helperText('Puoi usare grassetto, corsivo, dimensioni del testo, titoli, elenchi e tabelle.')
                             ->required()
                             ->columnSpanFull(),
                         Forms\Components\TextInput::make('luogo')
@@ -248,6 +251,44 @@ class AttivitaResource extends Resource
                             ->rows(3)
                             ->maxLength(2000)
                             ->columnSpanFull(),
+                    ]),
+
+                Forms\Components\Section::make('Documenti allegati')
+                    ->description('Regolamento, programma, moduli da compilare...: file PDF o Word (max 10 MB l\'uno). Sul sito li scaricano gli iscritti al sito, i soci e gli amministratori; chi non ha un account vede solo che ci sono.')
+                    ->collapsible()
+                    ->schema([
+                        Forms\Components\Repeater::make('allegati')
+                            ->relationship('allegati')
+                            ->label('')
+                            ->orderColumn('ordine')
+                            ->reorderableWithButtons()
+                            ->addActionLabel('Aggiungi un documento')
+                            ->defaultItems(0)
+                            ->itemLabel(fn (array $state): ?string => $state['titolo'] ?? null)
+                            ->collapsible()
+                            ->columns(2)
+                            ->schema([
+                                Forms\Components\TextInput::make('titolo')
+                                    ->label('Titolo')
+                                    ->placeholder('Es. Regolamento del torneo')
+                                    ->helperText('È il nome che vedono sul sito.')
+                                    ->required()
+                                    ->maxLength(150),
+                                Forms\Components\FileUpload::make('file')
+                                    ->label('File (PDF o Word)')
+                                    ->disk('local')
+                                    ->directory('allegati-attivita')
+                                    ->visibility('private')
+                                    ->acceptedFileTypes(\App\Models\AllegatoAttivita::MIME)
+                                    ->maxSize(\App\Models\AllegatoAttivita::MAX_KB)
+                                    ->storeFileNamesIn('nome_originale')
+                                    ->openable(false)
+                                    ->downloadable()
+                                    ->required()
+                                    ->validationMessages([
+                                        'mimetypes' => 'Puoi caricare solo file PDF o Word (.pdf, .doc, .docx, .odt).',
+                                    ]),
+                            ]),
                     ]),
 
                 Forms\Components\Section::make('Foto dell\'attività')

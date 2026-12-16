@@ -10,7 +10,7 @@
         <form method="GET" action="{{ route('libreria.index') }}" class="surface grid items-end gap-4 p-4 sm:grid-cols-[1fr_14rem_auto] sm:p-5" data-reveal>
             <div>
                 <label for="q" class="label">Cerca</label>
-                <input id="q" type="search" name="q" value="{{ $ricerca }}" placeholder="Titolo, autore, ISBN…" class="field">
+                <input id="q" type="search" name="q" value="{{ $ricerca }}" placeholder="Titolo, autore, ISBN, posizione…" class="field">
             </div>
             <div>
                 <label for="categoria" class="label">Categoria</label>
@@ -57,6 +57,9 @@
                             <h2 class="line-clamp-2 font-display text-base font-bold leading-snug tracking-tight transition group-hover:text-cral-red">{{ $libro->titolo }}</h2>
                             @if($libro->autore)
                                 <p class="mt-1 line-clamp-1 text-sm text-cral-navy-soft">{{ $libro->autore }}</p>
+                            @endif
+                            @if($libro->posizione)
+                                <p class="mt-1.5 text-xs font-semibold tracking-wide text-cral-red">{{ $libro->posizione }}</p>
                             @endif
                         </div>
                     </a>

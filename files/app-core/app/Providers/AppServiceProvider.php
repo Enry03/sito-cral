@@ -15,6 +15,7 @@ class AppServiceProvider extends ServiceProvider
     {
         // Una sola lettura dei dati dell'azienda per richiesta (e per ogni test).
         $this->app->singleton(\App\Services\DatiAzienda::class);
+        $this->app->singleton(\App\Services\TestiHome::class);
     }
 
     /**

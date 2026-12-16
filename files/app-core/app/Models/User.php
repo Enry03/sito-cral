@@ -345,8 +345,9 @@ class User extends Authenticatable implements FilamentUser
     }
 
     /**
-     * Socio CRAL: ha la tessera (account "socio" approvato). L'amministratore
-     * ha gli stessi accessi.
+     * Socio CRAL: ha la tessera (account "socio" approvato) e la quota risulta
+     * incassata. Finché il pagamento non è verificato la tessera non compare e non
+     * vale. L'amministratore ha sempre gli stessi accessi.
      */
     public function isSocioCral(): bool
     {
@@ -354,7 +355,16 @@ class User extends Authenticatable implements FilamentUser
             return true;
         }
 
-        return $this->ruolo === 'socio' && $this->isAttivo() && ! empty($this->numero_tessera);
+        return $this->ruolo === 'socio' && $this->isAttivo() && ! empty($this->numero_tessera) && (bool) $this->quota_pagata;
+    }
+
+    /**
+     * Socio approvato per cui la quota non risulta ancora incassata: la tessera
+     * resta nascosta finché un amministratore non verifica il pagamento.
+     */
+    public function tesseraInAttesaPagamento(): bool
+    {
+        return $this->ruolo === 'socio' && $this->isAttivo() && ! $this->quota_pagata;
     }
 
     /**

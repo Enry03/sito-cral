@@ -17,7 +17,11 @@ class EnsureSocioTessera
         $user = $request->user();
 
         if (! $user || ! $user->isSocioCral()) {
-            return redirect()->route('dashboard')->with('avviso', 'Questa sezione è riservata ai soci CRAL con tessera.');
+            $avviso = $user?->tesseraInAttesaPagamento()
+                ? 'La tua tessera si attiva appena verifichiamo il pagamento della quota: poi potrai usare questa sezione.'
+                : 'Questa sezione è riservata ai soci CRAL con tessera.';
+
+            return redirect()->route('account.show')->with('avviso', $avviso);
         }
 
         return $next($request);

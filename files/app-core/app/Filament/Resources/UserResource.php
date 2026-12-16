@@ -95,6 +95,7 @@ class UserResource extends Resource
                             ->displayFormat('d/m/Y'),
                         Forms\Components\Toggle::make('quota_pagata')
                             ->label('Quota di tessera incassata')
+                            ->helperText('La tessera del socio compare (e vale) solo quando la quota risulta incassata. Se la spunti adesso per un socio attivo, gli arriva la tessera via email.')
                             ->inline(false),
                     ]),
                 Forms\Components\Section::make('Accesso')

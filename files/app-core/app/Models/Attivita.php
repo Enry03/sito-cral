@@ -70,6 +70,11 @@ class Attivita extends Model
 
     protected static function booted(): void
     {
+        // Eliminando l'attività spariscono anche i file allegati dal server.
+        static::deleting(function (Attivita $attivita) {
+            $attivita->allegati()->get()->each->delete();
+        });
+
         static::saved(function (Attivita $attivita) {
             if ($attivita->wasChanged(['prezzo', 'prezzo_soci'])) {
                 $attivita->riallineaImporti($attivita->getPrevious());
@@ -123,6 +128,12 @@ class Attivita extends Model
     public function iscrizioni()
     {
         return $this->hasMany(IscrizioneAttivita::class);
+    }
+
+    /** Documenti allegati (PDF, Word...) nell'ordine scelto dall'amministratore. */
+    public function allegati()
+    {
+        return $this->hasMany(AllegatoAttivita::class)->orderBy('ordine')->orderBy('id');
     }
 
     /** Per i conteggi: withCount('iscrizioniConfermate') dà iscrizioni_confermate_count. */

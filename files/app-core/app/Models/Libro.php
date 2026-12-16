@@ -15,6 +15,7 @@ class Libro extends Model
         'autore',
         'isbn',
         'codice',
+        'posizione',
         'librarything_id',
         'editore',
         'anno',
@@ -56,6 +57,20 @@ class Libro extends Model
     public function isDisponibile(): bool
     {
         return $this->copieDisponibili() > 0;
+    }
+
+    /**
+     * Prossima "posizione" libera, nello stesso formato della tessera: CRAL-0001,
+     * CRAL-0002... (è un suggerimento: l'amministratore può scrivere altro).
+     */
+    public static function prossimaPosizione(): string
+    {
+        $ultimo = static::whereNotNull('posizione')
+            ->pluck('posizione')
+            ->map(fn ($valore) => preg_match('/^CRAL-(\d+)$/i', (string) $valore, $m) ? (int) $m[1] : 0)
+            ->max();
+
+        return 'CRAL-'.str_pad(((int) $ultimo) + 1, 4, '0', STR_PAD_LEFT);
     }
 
     public function copertinaUrl(): ?string

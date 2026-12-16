@@ -1,5 +1,5 @@
 <x-public-layout title="Profilo — CRAL">
-    <x-page-hero kicker="La mia area" title="Profilo e password" subtitle="Aggiorna i tuoi dati di accesso." />
+    <x-page-hero kicker="Il mio account" title="Profilo e password" subtitle="Aggiorna i tuoi dati di accesso." />
 
     <div class="container-x max-w-3xl space-y-6 pb-24 sm:pb-32">
         <div class="surface p-6 sm:p-8" data-reveal>

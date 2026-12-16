@@ -1,4 +1,10 @@
-<x-public-layout title="CRAL Chieti — attività, eventi e vantaggi per i colleghi" description="Scopri le iniziative del CRAL, iscriviti per vedere le foto delle attività e diventa socio per usare le convenzioni.">
+@php
+    // Testi modificabili dal pannello ("Testi della home"); se vuoti valgono gli originali.
+    $t = app(\App\Services\TestiHome::class);
+    $spunta = '<svg class="mt-0.5 h-5 w-5 shrink-0 text-cral-navy" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.7 5.3a1 1 0 010 1.4l-7.5 7.5a1 1 0 01-1.4 0L3.3 9.7a1 1 0 111.4-1.4l3.8 3.8 6.8-6.8a1 1 0 011.4 0z" clip-rule="evenodd"/></svg>';
+@endphp
+
+<x-public-layout :title="$t->get('pagina_titolo')" :description="$t->get('pagina_descrizione')">
 
     {{-- ====================================================== apertura --}}
     <section class="hero-bg relative isolate overflow-hidden text-white">
@@ -7,31 +13,29 @@
 
         <div class="container-x relative grid items-center gap-14 pb-32 pt-32 sm:pt-40 lg:grid-cols-[1.2fr_0.8fr] lg:gap-12 lg:pb-44 lg:pt-48">
             <div>
-                <p class="chip chip-glass" data-reveal="fade">Chi dice che dopo il lavoro devi per forza tornare a casa?</p>
+                <p class="chip chip-glass" data-reveal="fade">{{ $t->get('hero_frase') }}</p>
 
                 <h1 class="mt-6 text-[2.4rem] font-bold leading-[1.02] tracking-[-0.035em] sm:text-6xl lg:text-7xl">
-                    <span class="line-mask"><span style="--d: .1s">Attività, eventi</span></span>
-                    <span class="line-mask"><span style="--d: .22s">e vantaggi per</span></span>
-                    <span class="line-mask"><span style="--d: .34s" class="font-medium text-white/80">tutti i colleghi</span></span>
+                    <span class="line-mask"><span style="--d: .1s">{{ $t->get('hero_titolo_1') }}</span></span>
+                    <span class="line-mask"><span style="--d: .22s">{{ $t->get('hero_titolo_2') }}</span></span>
+                    <span class="line-mask"><span style="--d: .34s" class="font-medium text-white/80">{{ $t->get('hero_titolo_3') }}</span></span>
                 </h1>
 
-                <p class="mt-7 max-w-lg text-lg leading-relaxed text-white/85" data-reveal data-delay="0.45">
-                    Scopri le iniziative del CRAL, iscriviti per vedere le foto delle nostre attività e diventa socio per ricevere la tua tessera associativa e usare le convenzioni.
-                </p>
+                <p class="mt-7 max-w-lg whitespace-pre-line text-lg leading-relaxed text-white/85" data-reveal data-delay="0.45">{{ $t->get('hero_testo') }}</p>
 
                 <div class="mt-9 flex flex-wrap items-center gap-3" data-reveal data-delay="0.55">
                     <a href="{{ route('register') }}" class="btn btn-white">
-                        Iscriviti al CRAL
+                        {{ $t->get('hero_pulsante_1') }}
                         <svg class="arrow h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.17 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg>
                     </a>
-                    <a href="{{ route('attivita.index') }}" class="btn btn-ghost-light">Scopri le attività</a>
+                    <a href="{{ route('attivita.index') }}" class="btn btn-ghost-light">{{ $t->get('hero_pulsante_2') }}</a>
                 </div>
             </div>
 
             {{-- Prossime attività --}}
             <div data-reveal="scale" data-delay="0.5" data-parallax="-0.06">
                 <div class="animate-float-slow rounded-[2rem] bg-white/10 p-4 shadow-lift backdrop-blur-xl sm:p-5">
-                    <p class="px-3 pb-3 pt-1 text-sm font-semibold text-white/80">Prossime attività</p>
+                    <p class="px-3 pb-3 pt-1 text-sm font-semibold text-white/80">{{ $t->get('prossime_titolo') }}</p>
 
                     @if($prossimeAttivita->isEmpty())
                         <div class="rounded-2xl bg-white/10 px-5 py-9 text-center">
@@ -72,12 +76,9 @@
     {{-- ===================================================== la tessera --}}
     <section class="container-x py-16 sm:py-24">
         <div class="max-w-2xl" data-reveal>
-            <p class="kicker">La tessera CRAL</p>
-            <h2 class="mt-3 text-4xl font-bold leading-[1.05] tracking-[-0.03em] sm:text-5xl">Diventare socio è semplice</h2>
-            <p class="mt-5 text-lg leading-relaxed text-cral-navy-soft">
-                Ti iscrivi dal sito, scegli come pagare la quota e un amministratore approva la richiesta.
-                La tessera la trovi nella tua area, intestata a te.
-            </p>
+            <p class="kicker">{{ $t->get('tessera_etichetta') }}</p>
+            <h2 class="mt-3 text-4xl font-bold leading-[1.05] tracking-[-0.03em] sm:text-5xl">{{ $t->get('tessera_titolo') }}</h2>
+            <p class="mt-5 whitespace-pre-line text-lg leading-relaxed text-cral-navy-soft">{{ $t->get('tessera_testo') }}</p>
         </div>
 
         <div class="relative mt-14 sm:mt-20">
@@ -88,47 +89,47 @@
             <ol class="relative grid gap-12 lg:grid-cols-3 lg:gap-10" data-stagger="0.14">
                 <li data-reveal>
                     <span class="grid h-14 w-14 place-items-center rounded-full bg-cral-red font-display text-xl font-bold text-white shadow-glow">1</span>
-                    <h3 class="mt-6 text-xl font-bold tracking-tight">Iscriviti dal sito</h3>
-                    <p class="mt-2 leading-relaxed text-cral-navy-soft">Compili il modulo e scegli se diventare socio CRAL o iscriverti solo al sito.</p>
+                    <h3 class="mt-6 text-xl font-bold tracking-tight">{{ $t->get('passo1_titolo') }}</h3>
+                    <p class="mt-2 whitespace-pre-line leading-relaxed text-cral-navy-soft">{{ $t->get('passo1_testo') }}</p>
                 </li>
                 <li data-reveal>
                     <span class="grid h-14 w-14 place-items-center rounded-full bg-cral-red font-display text-xl font-bold text-white shadow-glow">2</span>
-                    <h3 class="mt-6 text-xl font-bold tracking-tight">Scegli come pagare la quota</h3>
-                    <p class="mt-2 leading-relaxed text-cral-navy-soft">In contanti in azienda, con bonifico oppure con PayPal.</p>
+                    <h3 class="mt-6 text-xl font-bold tracking-tight">{{ $t->get('passo2_titolo') }}</h3>
+                    <p class="mt-2 whitespace-pre-line leading-relaxed text-cral-navy-soft">{{ $t->get('passo2_testo') }}</p>
                 </li>
                 <li data-reveal>
                     <span class="grid h-14 w-14 place-items-center rounded-full bg-cral-navy font-display text-xl font-bold text-white shadow-lift">3</span>
-                    <h3 class="mt-6 text-xl font-bold tracking-tight">Trovi la tessera nella tua area</h3>
-                    <p class="mt-2 leading-relaxed text-cral-navy-soft">Quando un amministratore ha verificato il pagamento e approvato la richiesta, la tua tessera con nome e numero compare nella tua area personale e ti arriva anche via email.</p>
+                    <h3 class="mt-6 text-xl font-bold tracking-tight">{{ $t->get('passo3_titolo') }}</h3>
+                    <p class="mt-2 whitespace-pre-line leading-relaxed text-cral-navy-soft">{{ $t->get('passo3_testo') }}</p>
                 </li>
             </ol>
         </div>
 
         <div class="mt-16 grid gap-px overflow-hidden rounded-[2rem] bg-cral-navy/10 sm:grid-cols-2" data-reveal>
             <div class="bg-cral-navy-tint p-7 sm:p-9">
-                <h3 class="text-xl font-bold tracking-tight">Iscritto al sito</h3>
+                <h3 class="text-xl font-bold tracking-tight">{{ $t->get('iscritto_titolo') }}</h3>
                 <ul class="mt-4 space-y-3 text-cral-navy-soft">
-                    <li class="flex gap-3"><svg class="mt-0.5 h-5 w-5 shrink-0 text-cral-navy" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.7 5.3a1 1 0 010 1.4l-7.5 7.5a1 1 0 01-1.4 0L3.3 9.7a1 1 0 111.4-1.4l3.8 3.8 6.8-6.8a1 1 0 011.4 0z" clip-rule="evenodd"/></svg>Vedi foto e album degli eventi</li>
-                    <li class="flex gap-3"><svg class="mt-0.5 h-5 w-5 shrink-0 text-cral-navy" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.7 5.3a1 1 0 010 1.4l-7.5 7.5a1 1 0 01-1.4 0L3.3 9.7a1 1 0 111.4-1.4l3.8 3.8 6.8-6.8a1 1 0 011.4 0z" clip-rule="evenodd"/></svg>Consulti il catalogo della libreria</li>
-                    <li class="flex gap-3"><svg class="mt-0.5 h-5 w-5 shrink-0 text-cral-navy" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.7 5.3a1 1 0 010 1.4l-7.5 7.5a1 1 0 01-1.4 0L3.3 9.7a1 1 0 111.4-1.4l3.8 3.8 6.8-6.8a1 1 0 011.4 0z" clip-rule="evenodd"/></svg>Puoi chiedere la tessera quando vuoi</li>
+                    @foreach($t->righe('iscritto_vantaggi') as $vantaggio)
+                        <li class="flex gap-3">{!! $spunta !!}{{ $vantaggio }}</li>
+                    @endforeach
                 </ul>
             </div>
             <div class="bg-cral-red-tint p-7 sm:p-9">
-                <h3 class="text-xl font-bold tracking-tight text-cral-red-dark">Socio CRAL con tessera</h3>
+                <h3 class="text-xl font-bold tracking-tight text-cral-red-dark">{{ $t->get('socio_titolo') }}</h3>
                 <ul class="mt-4 space-y-3 text-cral-navy">
-                    <li class="flex gap-3"><svg class="mt-0.5 h-5 w-5 shrink-0 text-cral-red" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.7 5.3a1 1 0 010 1.4l-7.5 7.5a1 1 0 01-1.4 0L3.3 9.7a1 1 0 111.4-1.4l3.8 3.8 6.8-6.8a1 1 0 011.4 0z" clip-rule="evenodd"/></svg>Convenzioni con aziende e negozi</li>
-                    <li class="flex gap-3"><svg class="mt-0.5 h-5 w-5 shrink-0 text-cral-red" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.7 5.3a1 1 0 010 1.4l-7.5 7.5a1 1 0 01-1.4 0L3.3 9.7a1 1 0 111.4-1.4l3.8 3.8 6.8-6.8a1 1 0 011.4 0z" clip-rule="evenodd"/></svg>Iscrizione alle attività e agli eventi</li>
-                    <li class="flex gap-3"><svg class="mt-0.5 h-5 w-5 shrink-0 text-cral-red" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.7 5.3a1 1 0 010 1.4l-7.5 7.5a1 1 0 01-1.4 0L3.3 9.7a1 1 0 111.4-1.4l3.8 3.8 6.8-6.8a1 1 0 011.4 0z" clip-rule="evenodd"/></svg>Prestito dei libri e documenti dell'associazione</li>
+                    @foreach($t->righe('socio_vantaggi') as $vantaggio)
+                        <li class="flex gap-3">{!! str_replace('text-cral-navy"', 'text-cral-red"', $spunta) !!}{{ $vantaggio }}</li>
+                    @endforeach
                 </ul>
             </div>
         </div>
 
         <div class="mt-10 flex flex-wrap items-center gap-3" data-reveal>
             <a href="{{ route('register') }}" class="btn btn-primary">
-                Richiedi la tua tessera
+                {{ $t->get('tessera_pulsante_1') }}
                 <svg class="arrow h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.17 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg>
             </a>
-            <a href="{{ route('login') }}" class="btn btn-ghost">Ho già un account</a>
+            <a href="{{ route('login') }}" class="btn btn-ghost">{{ $t->get('tessera_pulsante_2') }}</a>
         </div>
     </section>
 
@@ -140,10 +141,10 @@
             <div class="container-x relative pt-10 sm:pt-16">
                 <div class="flex flex-wrap items-end justify-between gap-4" data-reveal>
                     <div class="max-w-xl">
-                        <p class="kicker">Le nostre attività</p>
-                        <h2 class="mt-3 text-4xl font-bold leading-[1.05] tracking-[-0.03em] sm:text-5xl">Un assaggio di cosa facciamo insieme</h2>
+                        <p class="kicker">{{ $t->get('attivita_etichetta') }}</p>
+                        <h2 class="mt-3 text-4xl font-bold leading-[1.05] tracking-[-0.03em] sm:text-5xl">{{ $t->get('attivita_titolo') }}</h2>
                     </div>
-                    <a href="{{ route('attivita.index') }}" class="btn btn-ghost btn-sm">Vedi tutte</a>
+                    <a href="{{ route('attivita.index') }}" class="btn btn-ghost btn-sm">{{ $t->get('attivita_pulsante') }}</a>
                 </div>
 
                 @php
@@ -185,14 +186,11 @@
         <div class="pointer-events-none absolute -left-24 bottom-0 -z-10 h-80 w-80 animate-drift rounded-full bg-cral-navy-deep/50 blur-3xl" aria-hidden="true"></div>
 
         <div class="container-x py-28 text-center sm:py-40">
-            <h2 class="mx-auto max-w-3xl text-4xl font-bold leading-[1.04] tracking-[-0.035em] sm:text-6xl" data-reveal>Diventa socio del CRAL</h2>
-            <p class="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-white/85" data-reveal data-delay="0.1">
-                Iscriviti in pochi minuti: dopo l'approvazione trovi la tessera nella tua area riservata
-                con documenti, libreria e iscrizioni alle attività.
-            </p>
+            <h2 class="mx-auto max-w-3xl text-4xl font-bold leading-[1.04] tracking-[-0.035em] sm:text-6xl" data-reveal>{{ $t->get('invito_titolo') }}</h2>
+            <p class="mx-auto mt-6 max-w-xl whitespace-pre-line text-lg leading-relaxed text-white/85" data-reveal data-delay="0.1">{{ $t->get('invito_testo') }}</p>
             <div class="mt-10" data-reveal data-delay="0.2">
                 <a href="{{ route('register') }}" class="btn btn-white">
-                    Iscriviti ora
+                    {{ $t->get('invito_pulsante') }}
                     <svg class="arrow h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.17 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg>
                 </a>
             </div>
