@@ -4,8 +4,11 @@ namespace App\Filament\Resources;
 
 use App\Filament\Resources\UserResource\Pages;
 use App\Models\User;
+use App\Services\OperazioneNonConsentita;
+use App\Services\RichiesteIscrizioneService;
 use Filament\Forms;
 use Filament\Forms\Form;
+use Filament\Notifications\Notification;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
@@ -200,12 +203,37 @@ class UserResource extends Resource
                     ])
                     ->query(fn (Builder $query, array $data) => match ($data['value'] ?? null) {
                         User::PAGAMENTO_PAGATA => $query->where('ruolo', '!=', 'admin')->where('quota_pagata', true),
-                        User::PAGAMENTO_IN_ELABORAZIONE => $query->chiedonoTessera()->where('quota_pagata', false)->whereNotNull('pagamento_dichiarato_il'),
-                        User::PAGAMENTO_DA_PAGARE => $query->chiedonoTessera()->where('quota_pagata', false)->whereNull('pagamento_dichiarato_il'),
+                        User::PAGAMENTO_IN_ELABORAZIONE => $query->where(fn (Builder $q) => $q->chiedonoTessera()->orWhere(fn (Builder $s) => $s->where('ruolo', 'socio')->where('stato_iscrizione', 'attivo')))
+                            ->where(fn (Builder $q) => $q->where('quota_pagata', false)->orWhereNull('quota_pagata'))->whereNotNull('pagamento_dichiarato_il'),
+                        User::PAGAMENTO_DA_PAGARE => $query->where(fn (Builder $q) => $q->chiedonoTessera()->orWhere(fn (Builder $s) => $s->where('ruolo', 'socio')->where('stato_iscrizione', 'attivo')))
+                            ->where(fn (Builder $q) => $q->where('quota_pagata', false)->orWhereNull('quota_pagata'))->whereNull('pagamento_dichiarato_il'),
                         default => $query,
                     }),
             ])
             ->actions([
+                // Socio accettato prima del pagamento: un clic quando la quota arriva.
+                Tables\Actions\Action::make('quotaIncassata')
+                    ->label('Quota incassata')
+                    ->icon('heroicon-o-banknotes')
+                    ->color('success')
+                    ->visible(fn (User $record): bool => $record->tesseraInAttesaPagamento())
+                    ->requiresConfirmation()
+                    ->modalHeading(fn (User $record): string => 'Quota incassata: '.$record->name)
+                    ->modalDescription(fn (User $record): string => 'Confermi di aver ricevuto la quota di tessera? La tessera n. '.$record->numero_tessera.' si attiva e gli arriva via email.')
+                    ->modalSubmitActionLabel('Sì, quota incassata')
+                    ->action(function (User $record) {
+                        try {
+                            $inviata = app(RichiesteIscrizioneService::class)->segnaQuotaIncassata($record);
+                        } catch (OperazioneNonConsentita $e) {
+                            Notification::make()->danger()->title('Operazione non riuscita')->body($e->getMessage())->send();
+
+                            return;
+                        }
+
+                        $inviata
+                            ? Notification::make()->success()->title('Tessera attivata')->body('Abbiamo mandato la tessera a '.$record->email.'.')->send()
+                            : Notification::make()->warning()->title('Tessera attivata, email non partita')->body('Avvisa tu '.$record->email.': la tessera è nella pagina «Il mio account».')->persistent()->send();
+                    }),
                 Tables\Actions\EditAction::make(),
                 Tables\Actions\DeleteAction::make(),
             ])

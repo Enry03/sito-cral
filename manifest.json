@@ -1,5 +1,5 @@
 {
-    "generato": "2026-12-16T12:56:27+01:00",
+    "generato": "2026-12-17T15:11:21+01:00",
     "file": {
         "app-core/app/Filament/Forms/Components/EditorTesto.php": {
             "size": 1621,
@@ -142,8 +142,8 @@
             "sha256": "2cd15f4d20d458bc8c3cf8ef2d91cc6ea56e8749567667752eb26dc958244fa8"
         },
         "app-core/app/Filament/Resources/RichiestaResource.php": {
-            "size": 11580,
-            "sha256": "586a014be1d7f541cf8b8a96eb4a07fe1037a143d14b6fb6c47c76861fff1013"
+            "size": 11665,
+            "sha256": "de2d3bb4746a1363e7259066e11c211eb0c64d3946750276a8fdc67479bf5d7f"
         },
         "app-core/app/Filament/Resources/RichiestaResource/Pages/ListRichieste.php": {
             "size": 331,
@@ -162,8 +162,8 @@
             "sha256": "e4c9ed4430037ce2dea00062fa3be185ac6db4d17139ea298e8b808fb1e8618f"
         },
         "app-core/app/Filament/Resources/UserResource.php": {
-            "size": 11029,
-            "sha256": "edefe8ebb57863bce20db7bf6b3214d43135570a9fd0770690c5767addf82498"
+            "size": 13272,
+            "sha256": "a57c66cb84fbb6e359d29ecf7d3dacd62a9a52c0ec11d94a2324831d97b8a879"
         },
         "app-core/app/Filament/Resources/UserResource/Pages/CreateUser.php": {
             "size": 271,
@@ -274,8 +274,8 @@
             "sha256": "0ec695ea1a18cc1881179c7d0f8838e70f2f035a95acb9c9b7c968ed06e728cf"
         },
         "app-core/app/Http/Controllers/PaypalIpnController.php": {
-            "size": 8356,
-            "sha256": "7f8fe53970004510fc580b2dd9b32946110d19375caf4f0ee65f5fd04eb46578"
+            "size": 8736,
+            "sha256": "c50a7064033980b69e6aafe382d11a80b2b4721a77534343dc5cad0d01bf8257"
         },
         "app-core/app/Http/Controllers/ProfileController.php": {
             "size": 1416,
@@ -345,6 +345,10 @@
             "size": 1124,
             "sha256": "6b95361d84eeeff409dda594cbb9a49ff386556f5727c2094c623766b2558b1f"
         },
+        "app-core/app/Mail/SocioApprovatoInAttesaPagamento.php": {
+            "size": 745,
+            "sha256": "ffa50c527157df82e16d8debf0967dd054efc2928955dc663fea2ad348c36148"
+        },
         "app-core/app/Mail/TesseraApprovata.php": {
             "size": 1084,
             "sha256": "7de9d1409e7f2fa96adf379e2f5a6d795a33a81f87dc9e77f138015b0db2c74b"
@@ -394,8 +398,8 @@
             "sha256": "245b0459779a159adbb66deb79e10500e206ade53e7cc7d3689d84ee8732e654"
         },
         "app-core/app/Models/User.php": {
-            "size": 13817,
-            "sha256": "c2a89c83abe2014473feb8b66c0e316217e71b438cfd3e9a583646e05c9dc636"
+            "size": 13947,
+            "sha256": "c2f0a90e1762fd8ea54708d718929ae87de728c51457b36840534d9b578b64fc"
         },
         "app-core/app/Providers/AppServiceProvider.php": {
             "size": 811,
@@ -438,8 +442,8 @@
             "sha256": "e79b9325d12aba6a36910195d31d24e5cf03cd1137dfce07e74f9ac911500017"
         },
         "app-core/app/Services/RichiesteIscrizioneService.php": {
-            "size": 4628,
-            "sha256": "88b6124d49c20307f81e3b76e62bc0d5ab7fbc51c91b13ea2e8eeedb5e4ce95e"
+            "size": 5918,
+            "sha256": "2fdced5e2ef971ff5722d6725d69a77f62f4b730f62c848ac9761c5b01d77474"
         },
         "app-core/app/Services/TesseraCard.php": {
             "size": 4773,
@@ -812,6 +816,10 @@
         "app-core/resources/views/emails/pagamento-paypal-ricevuto.blade.php": {
             "size": 1471,
             "sha256": "9fcc7134a0b969b79d4700bae8549f36abede3bb8b8cce04814e2a848d2ab0f1"
+        },
+        "app-core/resources/views/emails/socio-in-attesa-pagamento.blade.php": {
+            "size": 1957,
+            "sha256": "c15f976851db4e0ca790c42615dcd509da49ff4ba66271f833e496aeb47764a6"
         },
         "app-core/resources/views/emails/tessera-approvata.blade.php": {
             "size": 3297,

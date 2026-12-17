@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Mail\IscrizioneSitoApprovata;
+use App\Mail\SocioApprovatoInAttesaPagamento;
 use App\Mail\TesseraApprovata;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
@@ -12,9 +13,10 @@ use Illuminate\Support\Facades\Mail;
 /**
  * Gestione delle richieste di iscrizione da parte degli amministratori.
  *
- * - Accettare una richiesta di socio: l'account diventa "socio" attivo, riceve il
- *   numero di tessera (scelto dall'amministratore o progressivo) e un'email di
- *   congratulazioni con l'immagine della tessera.
+ * - Accettare una richiesta di socio: l'account diventa "socio" attivo e riceve il
+ *   numero di tessera (scelto dall'amministratore o progressivo). Se la quota è già
+ *   incassata gli arriva subito la tessera via email; altrimenti un'email che lo avvisa
+ *   che la tessera arriva dopo il pagamento (vedi segnaQuotaIncassata()).
  * - Accettare l'iscrizione al solo sito: l'account diventa attivo e riceve
  *   un'email di conferma.
  * - Rifiutare: l'utente non riceve nessuna email.
@@ -54,18 +56,13 @@ class RichiesteIscrizioneService
                 $utente->numero_tessera = $numeroTessera;
             }
 
-            // La tessera si attiva solo con la quota incassata (se c'è una quota da pagare).
-            $daPagare = User::quotaTessera() > 0;
-
-            if ($daPagare && ! $quotaPagata && ! $utente->quota_pagata) {
-                throw new OperazioneNonConsentita('La tessera si attiva solo dopo aver verificato il pagamento della quota: quando l\'hai incassata, accetta la richiesta spuntando "Ho verificato che la quota di tessera è stata incassata".');
-            }
-
             $utente->ruolo = 'socio';
             $utente->stato_iscrizione = 'attivo';
             $utente->richiede_tessera = false;
 
-            if (! $utente->quota_pagata) {
+            // Si può accettare anche prima del pagamento: la tessera però compare (e vale)
+            // solo quando la quota risulta incassata. Senza quota da pagare vale subito.
+            if (! $utente->quota_pagata && ($quotaPagata || User::quotaTessera() <= 0)) {
                 $utente->quota_pagata = true;
                 $utente->quota_pagata_il = now();
             }
@@ -109,15 +106,58 @@ class RichiesteIscrizioneService
     private function inviaConferma(User $utente): bool
     {
         try {
-            $mail = $utente->ruolo === 'socio'
-                ? new TesseraApprovata($utente)
-                : new IscrizioneSitoApprovata($utente);
+            $mail = match (true) {
+                $utente->ruolo !== 'socio' => new IscrizioneSitoApprovata($utente),
+                $utente->isSocioCral() => new TesseraApprovata($utente),
+                default => new SocioApprovatoInAttesaPagamento($utente),
+            };
 
             Mail::to($utente->email)->send($mail);
 
             return true;
         } catch (\Throwable $e) {
             Log::warning('Invio email di conferma iscrizione fallito: '.$e->getMessage());
+
+            return false;
+        }
+    }
+
+    /**
+     * L'amministratore ha ricevuto la quota di un socio già accettato: la tessera si
+     * attiva e gli arriva via email.
+     *
+     * @return bool email inviata
+     *
+     * @throws OperazioneNonConsentita
+     */
+    public function segnaQuotaIncassata(User $socio): bool
+    {
+        $socio = DB::transaction(function () use ($socio) {
+            $socio = User::whereKey($socio->getKey())->lockForUpdate()->firstOrFail();
+
+            if (! $socio->tesseraInAttesaPagamento()) {
+                throw new OperazioneNonConsentita('Per questo utente non c\'è una quota da segnare come incassata.');
+            }
+
+            $socio->update(['quota_pagata' => true, 'quota_pagata_il' => now()]);
+
+            return $socio;
+        });
+
+        return $this->inviaTessera($socio);
+    }
+
+    /**
+     * Manda la tessera a un socio appena attivato. Un errore di invio non annulla nulla.
+     */
+    public function inviaTessera(User $socio): bool
+    {
+        try {
+            Mail::to($socio->email)->send(new TesseraApprovata($socio));
+
+            return true;
+        } catch (\Throwable $e) {
+            Log::warning('Invio della tessera non riuscito: '.$e->getMessage());
 
             return false;
         }

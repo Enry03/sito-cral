@@ -272,7 +272,8 @@ class User extends Authenticatable implements FilamentUser
             return null;
         }
 
-        if ($this->chiedeTessera()) {
+        // Chi chiede la tessera, o è già socio (accettato anche prima del pagamento).
+        if ($this->chiedeTessera() || $this->tesseraInAttesaPagamento()) {
             return match (true) {
                 (bool) $this->quota_pagata => self::PAGAMENTO_PAGATA,
                 $this->pagamento_dichiarato_il !== null => self::PAGAMENTO_IN_ELABORAZIONE,

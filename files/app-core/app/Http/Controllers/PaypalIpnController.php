@@ -7,6 +7,7 @@ use App\Mail\PagamentoPaypalRicevuto;
 use App\Models\IscrizioneAttivita;
 use App\Models\User;
 use App\Services\IscrizioneAttivitaService;
+use App\Services\RichiesteIscrizioneService;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\DB;
@@ -100,12 +101,17 @@ class PaypalIpnController extends Controller
             return;
         }
 
-        $utente = DB::transaction(function () use ($m, $transazione) {
+        $tesseraAttivata = false;
+
+        $utente = DB::transaction(function () use ($m, $transazione, &$tesseraAttivata) {
             $utente = User::whereKey((int) $m[1])->lockForUpdate()->first();
 
             if (! $utente || $utente->paypal_txn_id !== null || User::where('paypal_txn_id', $transazione)->exists()) {
                 return null;
             }
+
+            // Socio già accettato che paga dopo: con questo pagamento la tessera si attiva.
+            $tesseraAttivata = $utente->tesseraInAttesaPagamento();
 
             $utente->update([
                 'metodo_pagamento' => 'paypal',
@@ -125,6 +131,10 @@ class PaypalIpnController extends Controller
             Mail::to(config('mail.admin_address'))->send(new PagamentoPaypalRicevuto($utente));
         } catch (\Throwable $e) {
             Log::warning('Invio email pagamento PayPal ricevuto fallito: '.$e->getMessage());
+        }
+
+        if ($tesseraAttivata) {
+            app(RichiesteIscrizioneService::class)->inviaTessera($utente);
         }
     }
 
