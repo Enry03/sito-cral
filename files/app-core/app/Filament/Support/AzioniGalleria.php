@@ -5,7 +5,9 @@ namespace App\Filament\Support;
 use App\Models\Album;
 use App\Models\Attivita;
 use App\Models\Foto;
+use App\Filament\Forms\Components\CaricaVideo;
 use App\Services\GalleriaService;
+use App\Services\VideoGalleria;
 use Filament\Actions\Action;
 use Filament\Forms;
 use Filament\Notifications\Notification;
@@ -56,6 +58,85 @@ class AzioniGalleria
                     ->title(count($percorsi) === 1 ? 'Foto caricata' : count($percorsi).' foto caricate')
                     ->body(($data['in_archivio'] ?? false) ? "Sono nell'archivio: non compaiono sul sito finché non le usi." : null)
                     ->send();
+            });
+    }
+
+    /**
+     * Campi per aggiungere un video: file (compresso nel browser) o link di YouTube.
+     *
+     * @return array<\Filament\Forms\Components\Component>
+     */
+    public static function campiVideo(bool $conAttivita = true): array
+    {
+        return array_values(array_filter([
+            Forms\Components\ToggleButtons::make('fonte')
+                ->label('Da dove arriva il video')
+                ->options(['file' => 'Carico il file', 'youtube' => 'Link di YouTube'])
+                ->icons(['file' => 'heroicon-o-arrow-up-tray', 'youtube' => 'heroicon-o-link'])
+                ->default('file')
+                ->inline()
+                ->live()
+                ->required()
+                ->columnSpanFull(),
+            CaricaVideo::make('caricato')
+                ->label('Video')
+                ->helperText('Viene alleggerito qui nel browser (qualità 720p, adatta anche al telefono) prima di essere inviato. Per video lunghi più di 10 minuti conviene YouTube.')
+                ->visible(fn (Forms\Get $get): bool => $get('fonte') !== 'youtube')
+                ->columnSpanFull(),
+            Forms\Components\TextInput::make('youtube')
+                ->label('Link del video su YouTube')
+                ->placeholder('https://www.youtube.com/watch?v=...')
+                ->helperText('Va bene anche un video «non in elenco». Sul sito si guarda senza uscire dalla galleria.')
+                ->visible(fn (Forms\Get $get): bool => $get('fonte') === 'youtube')
+                ->required(fn (Forms\Get $get): bool => $get('fonte') === 'youtube')
+                ->rule(fn () => function (string $attribute, $value, \Closure $fail) {
+                    if (filled($value) && ! Foto::codiceYoutube($value)) {
+                        $fail('Il link non sembra un video di YouTube.');
+                    }
+                })
+                ->columnSpanFull(),
+            FotoUpload::make('copertina')
+                ->label('Copertina (facoltativa)')
+                ->helperText('Se non la scegli si usa un fotogramma del video o la copertina di YouTube.')
+                ->columnSpanFull(),
+            Forms\Components\TextInput::make('didascalia')
+                ->maxLength(255)
+                ->columnSpanFull(),
+            $conAttivita ? Forms\Components\Select::make('attivita_id')
+                ->label('Attività collegata (opzionale)')
+                ->options(fn () => Attivita::query()->orderByDesc('data_evento')->pluck('titolo', 'id'))
+                ->searchable() : null,
+        ]));
+    }
+
+    /**
+     * @param  array<string, mixed>  $data  i dati dei campiVideo()
+     * @param  array<string, mixed>  $comuni  album_id, attivita_id...
+     */
+    public static function salvaVideo(array $data, array $comuni = []): Foto
+    {
+        $comuni = [...Arr::only($data, ['didascalia', 'attivita_id']), ...$comuni];
+        $copertina = $data['copertina'] ?? null;
+        $copertina = is_array($copertina) ? (Arr::first($copertina) ?: null) : $copertina;
+
+        return ($data['fonte'] ?? 'file') === 'youtube'
+            ? app(VideoGalleria::class)->daYoutube((string) $data['youtube'], $comuni, $copertina)
+            : app(VideoGalleria::class)->daFile((array) ($data['caricato'] ?? []), $comuni, $copertina);
+    }
+
+    public static function aggiungiVideo(): Action
+    {
+        return Action::make('aggiungiVideo')
+            ->label('Aggiungi video')
+            ->icon('heroicon-o-film')
+            ->color('gray')
+            ->modalHeading('Aggiungi un video')
+            ->modalDescription('Compare tra le foto singole, visibile a chi ha un account. Potrai spostarlo in un album come una foto.')
+            ->modalSubmitActionLabel('Aggiungi')
+            ->form(self::campiVideo())
+            ->action(function (array $data): void {
+                self::salvaVideo($data);
+                Notification::make()->success()->title('Video aggiunto')->send();
             });
     }
 

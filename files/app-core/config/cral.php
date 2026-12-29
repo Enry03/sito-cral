@@ -6,12 +6,15 @@ return [
     |--------------------------------------------------------------------------
     | Libreria
     |--------------------------------------------------------------------------
-    | Durata di un prestito (giorni) e numero massimo di libri che un socio può
-    | avere in prestito contemporaneamente.
+    | Valori iniziali: si cambiano dal pannello (Prestiti → Altre azioni → Regole
+    | dei prestiti). Durata di un prestito (giorni) e numero massimo di libri che
+    | un socio può avere tra prestiti e prenotazioni.
     */
     'prestito' => [
         'giorni' => (int) env('CRAL_PRESTITO_GIORNI', 30),
         'max_attivi' => (int) env('CRAL_PRESTITO_MAX', 3),
+        // Giorni per ritirare al CRAL un libro prenotato dal sito: poi la prenotazione si annulla.
+        'giorni_ritiro' => (int) env('CRAL_PRESTITO_RITIRO', 7),
     ],
 
     /*

@@ -16,6 +16,7 @@ class ListFotos extends ListRecords
     {
         return [
             AzioniGalleria::caricaFoto(),
+            AzioniGalleria::aggiungiVideo(),
             AzioniGalleria::creaAlbum(),
             AzioniGalleria::creaMacroAlbum(),
 

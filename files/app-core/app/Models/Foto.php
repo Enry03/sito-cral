@@ -19,11 +19,82 @@ class Foto extends Model
         'percorso',
         'didascalia',
         'in_archivio',
+        'tipo',
+        'video',
+        'youtube_id',
+        'durata',
     ];
+
+    public const FOTO = 'foto';
+
+    public const VIDEO = 'video';
+
+    public const YOUTUBE = 'youtube';
+
+    protected $attributes = ['tipo' => self::FOTO];
 
     protected function casts(): array
     {
-        return ['in_archivio' => 'boolean'];
+        return ['in_archivio' => 'boolean', 'durata' => 'integer'];
+    }
+
+    public function isVideo(): bool
+    {
+        return in_array($this->tipo, [self::VIDEO, self::YOUTUBE], true);
+    }
+
+    /**
+     * Indirizzo del file video caricato sul sito (servito direttamente da Apache,
+     * che lo manda a pezzi: il telefono scarica solo la parte che sta guardando).
+     */
+    public function videoUrl(): ?string
+    {
+        return $this->tipo === self::VIDEO && $this->video ? asset('uploads/'.$this->video) : null;
+    }
+
+    /**
+     * Video di YouTube incorporato in modalità "privacy avanzata" (niente cookie
+     * finché non si preme play).
+     */
+    public function youtubeEmbedUrl(): ?string
+    {
+        return $this->tipo === self::YOUTUBE && $this->youtube_id
+            ? 'https://www.youtube-nocookie.com/embed/'.$this->youtube_id.'?autoplay=1&rel=0&modestbranding=1&playsinline=1'
+            : null;
+    }
+
+    /** Durata leggibile: 3:07, 1:02:45. */
+    public function durataLeggibile(): ?string
+    {
+        if (! $this->durata) {
+            return null;
+        }
+
+        $ore = intdiv($this->durata, 3600);
+        $minuti = intdiv($this->durata % 3600, 60);
+        $secondi = $this->durata % 60;
+
+        return $ore > 0
+            ? sprintf('%d:%02d:%02d', $ore, $minuti, $secondi)
+            : sprintf('%d:%02d', $minuti, $secondi);
+    }
+
+    /**
+     * Ricava il codice del video da un link di YouTube in qualsiasi forma
+     * (watch?v=, youtu.be/, shorts/, embed/, live/) o dal codice da solo.
+     */
+    public static function codiceYoutube(?string $link): ?string
+    {
+        $link = trim((string) $link);
+
+        if (preg_match('~^[A-Za-z0-9_-]{11}$~', $link)) {
+            return $link;
+        }
+
+        $pattern = '~^(?:https?://)?(?:www\.|m\.|music\.)?(?:youtube\.com|youtube-nocookie\.com|youtu\.be)/'
+            .'(?:watch\?(?:.*&)?v=|embed/|shorts/|live/|v/)?([A-Za-z0-9_-]{11})(?:[?&#/].*)?$~i';
+
+        return preg_match($pattern, $link, $m) ? $m[1] : null;
     }
 
     /**
@@ -75,6 +146,10 @@ class Foto extends Model
         static::deleted(function (Foto $foto) {
             if ($foto->percorso && ! static::where('percorso', $foto->percorso)->exists()) {
                 app(ImageOptimizer::class)->elimina($foto->percorso);
+            }
+
+            if ($foto->video && ! static::where('video', $foto->video)->exists()) {
+                Storage::disk('public')->delete($foto->video);
             }
         });
     }

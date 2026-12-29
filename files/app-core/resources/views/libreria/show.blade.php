@@ -51,23 +51,36 @@
                 @endif
 
                 @if(auth()->user()->isSocioCral())
-                    @if($prestitoUtente)
-                        <p class="mt-3 text-lg font-bold">Hai già questo libro in prestito: da restituire entro il {{ $prestitoUtente->scadenza->translatedFormat('d F Y') }}.</p>
+                    @if($prestitoUtente?->isPrenotato())
+                        <p class="mt-3 text-lg font-bold">Hai prenotato questo libro: ritiralo presso il CRAL entro il {{ $prestitoUtente->scadenza->translatedFormat('d F Y') }}.</p>
+                        <p class="mt-2 text-sm leading-relaxed text-white/75">Il prestito di {{ $regole['giorni_prestito'] }} giorni parte dal giorno in cui lo ritiri. Se non lo ritiri in tempo la prenotazione si annulla da sola.</p>
+                        <div class="mt-4 flex flex-wrap items-center gap-3">
+                            <form method="POST" action="{{ route('libreria.prenotazione.annulla', $prestitoUtente) }}" onsubmit="return confirm('Vuoi annullare la prenotazione?')">
+                                @csrf
+                                <button type="submit" class="btn btn-ghost-light btn-sm">Annulla la prenotazione</button>
+                            </form>
+                            <a href="{{ route('libreria.prestiti') }}" class="text-sm font-semibold underline underline-offset-4 text-white/75 transition hover:text-white">Vai ai miei prestiti</a>
+                        </div>
+                    @elseif($prestitoUtente)
+                        <p class="mt-3 text-lg font-bold">Hai questo libro in prestito: da restituire entro il {{ $prestitoUtente->scadenza->translatedFormat('d F Y') }}.</p>
                         <a href="{{ route('libreria.prestiti') }}" class="mt-3 inline-flex text-sm font-semibold underline underline-offset-4 text-white/75 transition hover:text-white">Vai ai miei prestiti</a>
                     @elseif($libro->isDisponibile())
                         <form method="POST" action="{{ route('libreria.prestito', $libro) }}" class="mt-3 space-y-4">
                             @csrf
-                            <p class="leading-relaxed text-white/80">
-                                Il prestito dura {{ config('cral.prestito.giorni') }} giorni. Registrandolo ritiri il libro presso il CRAL e il tuo nome risulta nell'elenco dei prestiti.
-                            </p>
+                            <ol class="space-y-1.5 text-sm leading-relaxed text-white/80">
+                                <li><strong class="text-white">1.</strong> Prenoti il libro: una copia resta tenuta per te per {{ $regole['giorni_ritiro'] }} giorni.</li>
+                                <li><strong class="text-white">2.</strong> Lo ritiri presso il CRAL: da quel giorno il prestito dura {{ $regole['giorni_prestito'] }} giorni.</li>
+                                <li><strong class="text-white">3.</strong> Lo riporti entro la scadenza, che trovi in «I miei prestiti».</li>
+                            </ol>
                             <div>
                                 <label for="note" class="mb-1.5 block text-sm font-semibold text-white/70">Note per il CRAL (facoltative)</label>
-                                <textarea id="note" name="note" rows="2" maxlength="500" class="field !border-transparent">{{ old('note') }}</textarea>
+                                <textarea id="note" name="note" rows="2" maxlength="500" class="field !border-transparent" placeholder="Es. passo a ritirarlo giovedì">{{ old('note') }}</textarea>
                             </div>
-                            <button type="submit" class="btn btn-primary">Prendi in prestito</button>
+                            <button type="submit" class="btn btn-primary">Prenota il libro</button>
                         </form>
                     @else
-                        <p class="mt-3 text-lg font-bold">Tutte le copie sono attualmente in prestito.</p>
+                        <p class="mt-3 text-lg font-bold">Tutte le copie sono in prestito o prenotate.</p>
+                        <p class="mt-2 text-sm text-white/75">Riprova tra qualche giorno.</p>
                     @endif
                 @else
                     <p class="mt-3 text-lg font-bold">Il prestito dei libri è riservato ai soci CRAL con tessera.</p>

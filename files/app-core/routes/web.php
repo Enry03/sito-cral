@@ -5,8 +5,10 @@ use App\Http\Controllers\AllegatoAttivitaController;
 use App\Http\Controllers\AttivitaController;
 use App\Http\Controllers\ConvenzioneController;
 use App\Http\Controllers\DocumentoController;
+use App\Http\Controllers\EtichetteLibriController;
 use App\Http\Controllers\FotoController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\IniziativeController;
 use App\Http\Controllers\LibreriaController;
 use App\Http\Controllers\PagamentoAttivitaController;
 use App\Http\Controllers\PagamentoTesseraController;
@@ -14,6 +16,7 @@ use App\Http\Controllers\PaypalIpnController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RichiestaSocioController;
 use App\Http\Controllers\SegnalazioneController;
+use App\Http\Controllers\SegnalazioniPubblicheController;
 use App\Http\Controllers\TesseraVerificaController;
 use Illuminate\Support\Facades\Route;
 
@@ -92,6 +95,23 @@ Route::middleware(['auth', 'socio.attivo'])->group(function () {
 
     Route::get('/account', [AccountController::class, 'show'])->name('account.show');
 
+    // Etichette dei libri da stampare (solo amministratori: il controllo è nel controller).
+    Route::get('/pannello/etichette-libri', EtichetteLibriController::class)->name('pannello.etichette-libri');
+
+    // Iniziative in convenzione in PDF (viaggi, offerte...) e segnalazioni pubblicate
+    // dagli amministratori: solo per chi ha un account approvato.
+    Route::get('/iniziative', [IniziativeController::class, 'index'])->name('iniziative.index');
+    Route::get('/iniziative/{offerta}', [IniziativeController::class, 'show'])->whereNumber('offerta')->name('iniziative.show');
+    Route::get('/iniziative/{offerta}/pdf', [IniziativeController::class, 'pdf'])
+        ->whereNumber('offerta')
+        ->middleware('throttle:60,1')
+        ->name('iniziative.pdf');
+    Route::get('/segnalazioni', [SegnalazioniPubblicheController::class, 'index'])->name('segnalazioni.pubbliche');
+    Route::get('/segnalazioni/{segnalazione}/allegato', [SegnalazioniPubblicheController::class, 'allegato'])
+        ->whereNumber('segnalazione')
+        ->middleware('throttle:30,1')
+        ->name('segnalazioni.allegato');
+
     // Catalogo della libreria: visibile a iscritti e soci, non agli ospiti.
     Route::prefix('libreria')->name('libreria.')->group(function () {
         Route::get('/', [LibreriaController::class, 'index'])->name('index');
@@ -101,6 +121,10 @@ Route::middleware(['auth', 'socio.attivo'])->group(function () {
             ->middleware(['socio.tessera', 'throttle:10,1'])
             ->whereNumber('libro')
             ->name('prestito');
+        Route::post('/prenotazioni/{prestito}/annulla', [LibreriaController::class, 'annullaPrenotazione'])
+            ->middleware(['socio.tessera', 'throttle:10,1'])
+            ->whereNumber('prestito')
+            ->name('prenotazione.annulla');
     });
 
     // Iscrizione a un'attività (torneo, gita, uscita...): chi ha un account

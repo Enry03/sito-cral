@@ -43,7 +43,7 @@ class FotoResource extends Resource
         return $form
             ->schema([
                 FotoUpload::make('percorso')
-                    ->label('Immagine')
+                    ->label(fn (?Foto $record): string => $record?->isVideo() ? 'Copertina del video' : 'Immagine')
                     ->required()
                     ->columnSpanFull(),
                 Forms\Components\TextInput::make('didascalia')
@@ -71,6 +71,16 @@ class FotoResource extends Resource
             ->columns([
                 Tables\Columns\ImageColumn::make('percorso')
                     ->label(''),
+                Tables\Columns\TextColumn::make('tipo')
+                    ->label('')
+                    ->badge()
+                    ->formatStateUsing(fn (Foto $record): string => match ($record->tipo) {
+                        Foto::VIDEO => 'Video'.($record->durataLeggibile() ? ' · '.$record->durataLeggibile() : ''),
+                        Foto::YOUTUBE => 'YouTube',
+                        default => 'Foto',
+                    })
+                    ->color(fn (Foto $record): string => $record->isVideo() ? 'danger' : 'gray')
+                    ->icon(fn (Foto $record): string => $record->isVideo() ? 'heroicon-m-play' : 'heroicon-m-photo'),
                 Tables\Columns\TextColumn::make('didascalia'),
                 Tables\Columns\TextColumn::make('album.titolo')
                     ->label('Album'),

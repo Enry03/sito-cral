@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\AlbumResource\RelationManagers;
 
+use App\Filament\Support\AzioniGalleria;
 use App\Filament\Support\FotoArchivio;
 use App\Filament\Support\FotoUpload;
 use App\Models\Foto;
@@ -18,15 +19,15 @@ class FotoRelationManager extends RelationManager
 {
     protected static string $relationship = 'foto';
 
-    protected static ?string $title = 'Foto';
+    protected static ?string $title = 'Foto e video';
 
     public function form(Form $form): Form
     {
         return $form
             ->schema([
                 FotoUpload::make('percorso')
-                    ->label('Immagini')
-                    ->helperText('Puoi selezionare più immagini insieme: verrà creata una foto per ciascuna.')
+                    ->label(fn (?Foto $record): string => $record?->isVideo() ? 'Copertina del video' : 'Immagini')
+                    ->helperText(fn (?Foto $record): ?string => $record?->isVideo() ? null : 'Puoi selezionare più immagini insieme: verrà creata una foto per ciascuna.')
                     ->multiple(fn (string $operation): bool => $operation === 'create')
                     ->required()
                     ->columnSpanFull(),
@@ -43,9 +44,34 @@ class FotoRelationManager extends RelationManager
             ->columns([
                 Tables\Columns\ImageColumn::make('percorso')
                     ->label(''),
+                Tables\Columns\TextColumn::make('tipo')
+                    ->label('')
+                    ->badge()
+                    ->formatStateUsing(fn (Foto $record): string => match ($record->tipo) {
+                        Foto::VIDEO => 'Video'.($record->durataLeggibile() ? ' · '.$record->durataLeggibile() : ''),
+                        Foto::YOUTUBE => 'YouTube',
+                        default => 'Foto',
+                    })
+                    ->color(fn (Foto $record): string => $record->isVideo() ? 'danger' : 'gray')
+                    ->icon(fn (Foto $record): string => $record->isVideo() ? 'heroicon-m-play' : 'heroicon-m-photo'),
                 Tables\Columns\TextColumn::make('didascalia'),
             ])
             ->headerActions([
+                Tables\Actions\Action::make('aggiungiVideo')
+                    ->label('Aggiungi video')
+                    ->icon('heroicon-o-film')
+                    ->color('gray')
+                    ->modalHeading('Aggiungi un video a questo album')
+                    ->modalSubmitActionLabel('Aggiungi')
+                    ->form(AzioniGalleria::campiVideo(conAttivita: false))
+                    ->action(function (array $data): void {
+                        AzioniGalleria::salvaVideo($data, [
+                            'album_id' => $this->getOwnerRecord()->getKey(),
+                            'attivita_id' => $this->getOwnerRecord()->attivita_id,
+                        ]);
+
+                        Notification::make()->success()->title("Video aggiunto all'album")->send();
+                    }),
                 Tables\Actions\Action::make('daArchivio')
                     ->label('Aggiungi foto già caricate')
                     ->icon('heroicon-o-archive-box')

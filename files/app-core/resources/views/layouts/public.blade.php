@@ -21,13 +21,15 @@
             $navItems[] = ['href' => route('libreria.index'), 'label' => 'Libreria', 'active' => request()->routeIs('libreria.*')];
         }
 
-        $navItems[] = ['href' => route('segnalazioni.create'), 'label' => 'Segnala', 'active' => request()->routeIs('segnalazioni.*')];
+        $navItems[] = ['href' => route('segnalazioni.create'), 'label' => 'Segnala', 'active' => request()->routeIs('segnalazioni.create')];
 
         $menuUtente = [];
 
         if ($utente) {
             if ($utente->haAccessoSito()) {
                 $menuUtente[] = ['href' => route('account.show'), 'label' => 'Il mio account'];
+                $menuUtente[] = ['href' => route('iniziative.index'), 'label' => 'Iniziative in convenzione'];
+                $menuUtente[] = ['href' => route('segnalazioni.pubbliche'), 'label' => 'Segnalazioni'];
 
                 if ($utente->isSocioCral()) {
                     $menuUtente[] = ['href' => route('libreria.prestiti'), 'label' => 'I miei prestiti'];

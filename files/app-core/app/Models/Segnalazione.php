@@ -45,7 +45,49 @@ class Segnalazione extends Model
         'allegato_nome',
         'stato',
         'note',
+        'pubblicata',
+        'titolo_pubblico',
+        'testo_pubblico',
+        'link_pubblico',
+        'allegato_pubblico',
+        'pubblica_fino',
+        'pubblicata_il',
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'pubblicata' => 'boolean',
+            'allegato_pubblico' => 'boolean',
+            'pubblica_fino' => 'date',
+            'pubblicata_il' => 'datetime',
+        ];
+    }
+
+    /**
+     * Segnalazioni scelte dagli amministratori da mostrare agli iscritti (in home e
+     * nella pagina «Segnalazioni»), finché non scadono. Si mostra solo il testo
+     * pubblico scritto nel pannello: mai nome, email o messaggio originale.
+     */
+    public function scopePubblicate(Builder $query): Builder
+    {
+        return $query->where('pubblicata', true)
+            ->whereNotNull('titolo_pubblico')
+            ->where(fn (Builder $q) => $q->whereNull('pubblica_fino')->orWhereDate('pubblica_fino', '>=', today()))
+            ->orderByDesc('pubblicata_il')
+            ->orderByDesc('id');
+    }
+
+    public function isPubblicaVisibile(): bool
+    {
+        return $this->pubblicata && filled($this->titolo_pubblico)
+            && (! $this->pubblica_fino || $this->pubblica_fino->gte(today()));
+    }
+
+    public function haAllegatoPubblico(): bool
+    {
+        return $this->allegato_pubblico && filled($this->allegato);
+    }
 
     protected $attributes = [
         'stato' => 'nuova',
@@ -98,6 +140,12 @@ class Segnalazione extends Model
 
     protected static function booted(): void
     {
+        static::saving(function (Segnalazione $segnalazione) {
+            if ($segnalazione->pubblicata && ! $segnalazione->pubblicata_il) {
+                $segnalazione->pubblicata_il = now();
+            }
+        });
+
         static::deleted(function (Segnalazione $segnalazione) {
             if ($segnalazione->allegato) {
                 Storage::disk('local')->delete($segnalazione->allegato);

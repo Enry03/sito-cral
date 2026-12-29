@@ -95,6 +95,14 @@ class SegnalazioneResource extends Resource
                     ->wrap()
                     ->searchable()
                     ->toggleable(),
+                Tables\Columns\IconColumn::make('pubblicata')
+                    ->label('Sul sito')
+                    ->state(fn (Segnalazione $record): bool => $record->isPubblicaVisibile())
+                    ->boolean()
+                    ->trueIcon('heroicon-o-globe-alt')
+                    ->falseIcon('heroicon-o-minus')
+                    ->falseColor('gray')
+                    ->tooltip(fn (Segnalazione $record): ?string => $record->isPubblicaVisibile() ? 'Pubblicata: «'.$record->titolo_pubblico.'»' : null),
                 Tables\Columns\IconColumn::make('allegato')
                     ->label('Allegato')
                     ->state(fn (Segnalazione $record): bool => filled($record->allegato))
@@ -110,9 +118,13 @@ class SegnalazioneResource extends Resource
                 Tables\Filters\SelectFilter::make('categoria')
                     ->label('Tipo')
                     ->options(Segnalazione::CATEGORIE),
+                Tables\Filters\Filter::make('pubblicate')
+                    ->label('Pubblicate sul sito')
+                    ->query(fn ($query) => $query->where('pubblicata', true)),
             ])
             ->actions([
                 Tables\Actions\ViewAction::make()->label('Apri'),
+                self::azionePubblica(Tables\Actions\Action::class),
                 self::azioneRisolta(Tables\Actions\Action::class),
                 Tables\Actions\DeleteAction::make()
                     ->modalDescription('La segnalazione e il suo allegato vengono eliminati definitivamente.'),
@@ -174,6 +186,17 @@ class SegnalazioneResource extends Resource
                         ->placeholder('—')
                         ->extraAttributes(['class' => 'whitespace-pre-line']),
                 ]),
+            Infolists\Components\Section::make('Sul sito')
+                ->description('Come la vedono i soci in home e nella pagina «Segnalazioni».')
+                ->visible(fn (Segnalazione $record): bool => (bool) $record->pubblicata)
+                ->columns(3)
+                ->schema([
+                    Infolists\Components\TextEntry::make('titolo_pubblico')->label('Titolo')->columnSpan(2),
+                    Infolists\Components\TextEntry::make('pubblica_fino')->label('Visibile fino al')->date('d/m/Y')->placeholder('Sempre'),
+                    Infolists\Components\TextEntry::make('testo_pubblico')->label('Testo')->placeholder('—')->columnSpanFull()->extraAttributes(['class' => 'whitespace-pre-line']),
+                    Infolists\Components\TextEntry::make('link_pubblico')->label('Link')->placeholder('—')->url(fn (Segnalazione $record): ?string => $record->link_pubblico)->openUrlInNewTab(),
+                    Infolists\Components\IconEntry::make('allegato_pubblico')->label('Allegato visibile')->boolean(),
+                ]),
         ]);
     }
 
@@ -212,6 +235,72 @@ class SegnalazioneResource extends Resource
                 }
 
                 return Storage::disk('local')->download($record->allegato, $record->allegato_nome ?: 'allegato');
+            });
+    }
+
+    /**
+     * Pubblica la segnalazione in home e nella pagina «Segnalazioni» (solo per chi ha
+     * un account). Si scrive un testo apposta: il messaggio originale, il nome e
+     * l'email di chi l'ha mandata non compaiono mai sul sito.
+     *
+     * @param  class-string<Tables\Actions\Action|\Filament\Actions\Action>  $classe
+     */
+    public static function azionePubblica(string $classe)
+    {
+        return $classe::make('pubblica')
+            ->label(fn (Segnalazione $record): string => $record->pubblicata ? 'Modifica sul sito' : 'Pubblica sul sito')
+            ->icon('heroicon-o-globe-alt')
+            ->color(fn (Segnalazione $record): string => $record->pubblicata ? 'gray' : 'info')
+            ->modalHeading('Pubblica sul sito')
+            ->modalDescription('Compare in home e nella pagina «Segnalazioni», visibile solo a chi ha un account. Scrivi il testo come vuoi che lo leggano i soci: il messaggio originale, il nome e l\'email di chi l\'ha mandata non vengono mostrati.')
+            ->modalSubmitActionLabel('Salva')
+            ->fillForm(fn (Segnalazione $record): array => [
+                'pubblicata' => $record->pubblicata ?: true,
+                'titolo_pubblico' => $record->titolo_pubblico ?? $record->argomento(),
+                'testo_pubblico' => $record->testo_pubblico ?? $record->messaggio,
+                'link_pubblico' => $record->link_pubblico,
+                'allegato_pubblico' => $record->allegato_pubblico,
+                'pubblica_fino' => $record->pubblica_fino,
+            ])
+            ->form([
+                Forms\Components\Toggle::make('pubblicata')
+                    ->label('Pubblicata sul sito')
+                    ->live(),
+                Forms\Components\TextInput::make('titolo_pubblico')
+                    ->label('Titolo')
+                    ->required(fn (Forms\Get $get): bool => (bool) $get('pubblicata'))
+                    ->maxLength(150),
+                Forms\Components\Textarea::make('testo_pubblico')
+                    ->label('Testo')
+                    ->helperText('Controlla che non ci siano numeri di telefono o dati personali che non vanno resi pubblici.')
+                    ->rows(6)
+                    ->maxLength(3000),
+                Forms\Components\TextInput::make('link_pubblico')
+                    ->label('Link per saperne di più (facoltativo)')
+                    ->url()
+                    ->maxLength(500)
+                    ->placeholder('https://...'),
+                Forms\Components\Toggle::make('allegato_pubblico')
+                    ->label(fn (Segnalazione $record): string => 'Mostra anche l\'allegato'.($record->allegato_nome ? ' «'.$record->allegato_nome.'»' : ''))
+                    ->visible(fn (Segnalazione $record): bool => filled($record->allegato)),
+                Forms\Components\DatePicker::make('pubblica_fino')
+                    ->label('Visibile fino al (facoltativo)')
+                    ->helperText('Il giorno dopo sparisce da sola dal sito.')
+                    ->displayFormat('d/m/Y'),
+            ])
+            ->action(function (Segnalazione $record, array $data) {
+                $record->update([
+                    'pubblicata' => (bool) ($data['pubblicata'] ?? false),
+                    'titolo_pubblico' => filled($data['titolo_pubblico'] ?? null) ? trim($data['titolo_pubblico']) : null,
+                    'testo_pubblico' => filled($data['testo_pubblico'] ?? null) ? trim($data['testo_pubblico']) : null,
+                    'link_pubblico' => $data['link_pubblico'] ?? null,
+                    'allegato_pubblico' => (bool) ($data['allegato_pubblico'] ?? false),
+                    'pubblica_fino' => $data['pubblica_fino'] ?? null,
+                ]);
+
+                Notification::make()->success()
+                    ->title($record->pubblicata ? 'Pubblicata sul sito' : 'Tolta dal sito')
+                    ->send();
             });
     }
 

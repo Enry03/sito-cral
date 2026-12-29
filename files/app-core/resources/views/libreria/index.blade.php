@@ -1,6 +1,6 @@
 <x-public-layout title="Libreria — CRAL">
     <x-page-hero kicker="Biblioteca del CRAL" title="Libreria"
-        :subtitle="'Il catalogo dei libri del CRAL. '.(auth()->user()->isSocioCral() ? 'Scegli un libro e prendilo in prestito.' : 'Il prestito è riservato ai soci con tessera.')">
+        :subtitle="'Il catalogo dei libri del CRAL. '.(auth()->user()->isSocioCral() ? 'Scegli un libro e prenotalo: lo ritiri al CRAL.' : 'Il prestito è riservato ai soci con tessera.')">
         @if(auth()->user()->isSocioCral())
             <a href="{{ route('libreria.prestiti') }}" class="btn btn-ghost-light btn-sm">I miei prestiti</a>
         @endif
@@ -50,7 +50,7 @@
                                 </div>
                             @endif
                             <span class="chip absolute left-2.5 top-2.5 shadow-soft {{ $libro->isDisponibile() ? 'bg-white text-cral-navy' : 'chip-red' }}">
-                                {{ $libro->isDisponibile() ? 'Disponibile' : 'In prestito' }}
+                                {{ $libro->isDisponibile() ? 'Disponibile' : 'Non disponibile' }}
                             </span>
                         </div>
                         <div class="px-1 pt-4">

@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Attivita;
+use App\Models\Offerta;
+use App\Models\Segnalazione;
 
 class HomeController extends Controller
 {
@@ -21,6 +23,11 @@ class HomeController extends Controller
             ->take(8)
             ->get();
 
-        return view('home', compact('prossimeAttivita', 'attivitaRecenti'));
+        // Iniziative in PDF e segnalazioni pubblicate: solo per chi ha un account approvato.
+        $accesso = (bool) auth()->user()?->haAccessoSito();
+        $offerte = $accesso ? Offerta::visibili()->take(12)->get() : collect();
+        $segnalazioni = $accesso ? Segnalazione::pubblicate()->take(3)->get() : collect();
+
+        return view('home', compact('prossimeAttivita', 'attivitaRecenti', 'offerte', 'segnalazioni'));
     }
 }

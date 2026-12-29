@@ -35,8 +35,9 @@ class HtmlSicuro
             (new HtmlSanitizerConfig())
                 ->allowSafeElements()
                 ->allowElement('span', ['class'])
-                ->allowElement('td', ['colspan', 'rowspan'])
-                ->allowElement('th', ['colspan', 'rowspan'])
+                // colwidth: larghezza delle colonne scelta trascinandone il bordo nell'editor.
+                ->allowElement('td', ['colspan', 'rowspan', 'colwidth'])
+                ->allowElement('th', ['colspan', 'rowspan', 'colwidth'])
                 ->allowRelativeLinks()
                 ->allowRelativeMedias()
                 ->allowLinkSchemes(['https', 'http', 'mailto', 'tel'])
@@ -55,8 +56,52 @@ class HtmlSicuro
             return $classi ? ' class="'.implode(' ', $classi).'"' : '';
         }, $pulito) ?? '';
 
+        $pulito = preg_replace_callback('/<table\b[^>]*>.*?<\/table>/s', fn (array $m): string => self::larghezzeTabella($m[0]), $pulito) ?? '';
+
         // Le tabelle larghe scorrono di lato sul telefono invece di uscire dalla pagina.
         return preg_replace(['/<table(\s|>)/', '/<\/table>/'], ['<div class="tabella-scorrevole"><table$1', '</table></div>'], $pulito) ?? '';
+    }
+
+    /**
+     * Le larghezze delle colonne scelte nell'editor (attributo colwidth delle celle, solo
+     * numeri) diventano un <colgroup> con larghezze in pixel. Se tutte le colonne hanno una
+     * larghezza, la tabella prende la somma (più stretta o più larga della pagina);
+     * altrimenti occupa tutta la riga e solo le colonne ridimensionate hanno la loro.
+     * Gli stili li scriviamo noi da numeri controllati: quelli dell'utente sono già stati tolti.
+     */
+    private static function larghezzeTabella(string $tabella): string
+    {
+        $tabella = preg_replace('/<colgroup\b.*?<\/colgroup>|<col\b[^>]*>/s', '', $tabella) ?? $tabella;
+
+        $larghezze = [];
+
+        if (preg_match('/<tr\b[^>]*>(.*?)<\/tr>/s', $tabella, $riga)) {
+            preg_match_all('/<t[hd]\b([^>]*)>/', $riga[1], $celle);
+
+            foreach ($celle[1] as $attributi) {
+                $span = preg_match('/\scolspan="(\d+)"/', $attributi, $s) ? max(1, min(50, (int) $s[1])) : 1;
+                $valori = preg_match('/\scolwidth="([\d,]*)"/', $attributi, $w) ? explode(',', $w[1]) : [];
+
+                for ($i = 0; $i < $span; $i++) {
+                    $px = isset($valori[$i]) ? (int) $valori[$i] : 0;
+                    $larghezze[] = $px >= 20 && $px <= 2000 ? $px : null;
+                }
+            }
+        }
+
+        $tabella = preg_replace('/\scolwidth="[^"]*"/', '', $tabella) ?? $tabella;
+
+        if (array_filter($larghezze) === []) {
+            return $tabella;
+        }
+
+        $colonne = implode('', array_map(fn (?int $px): string => $px ? '<col style="width:'.$px.'px">' : '<col>', $larghezze));
+        $tutte = ! in_array(null, $larghezze, true);
+        $apertura = $tutte
+            ? '<table class="larghezze-fisse" style="width:'.array_sum($larghezze).'px">'
+            : '<table class="larghezze-fisse">';
+
+        return preg_replace('/^<table\b[^>]*>/', $apertura.'<colgroup>'.$colonne.'</colgroup>', $tabella, 1) ?? $tabella;
     }
 
     /**

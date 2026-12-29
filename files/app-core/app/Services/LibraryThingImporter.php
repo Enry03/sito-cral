@@ -67,6 +67,8 @@ class LibraryThingImporter
                 }
 
                 $dati['codice'] = $this->codiceLibero($dati['codice'] ?? null);
+                // Ogni libro nuovo riceve subito il suo codice CRAL da scrivere sul libro.
+                $dati['posizione'] = Libro::prossimaPosizione();
                 Libro::create($dati);
                 $esito['creati']++;
             }

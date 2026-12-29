@@ -33,6 +33,7 @@ class ViewSegnalazione extends ViewRecord
                 ->label('Rispondi per email')
                 ->icon('heroicon-o-envelope')
                 ->url(fn (Segnalazione $record): string => 'mailto:'.$record->email.'?subject='.rawurlencode('Re: la tua segnalazione al CRAL')),
+            SegnalazioneResource::azionePubblica(Actions\Action::class),
             SegnalazioneResource::azioneAllegato(Actions\Action::class),
             SegnalazioneResource::azioneNote(Actions\Action::class),
             SegnalazioneResource::azioneRisolta(Actions\Action::class),

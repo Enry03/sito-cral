@@ -1,5 +1,5 @@
 {{--
-    Una foto in una griglia.
+    Una foto (o un video: si vede la copertina con il tasto play) in una griglia.
     - Chi ha l'accesso (account approvato): miniatura cliccabile che si ingrandisce
       nella finestra della galleria (serve un genitore con x-data="galleria").
     - Tutti gli altri: solo un'anteprima di pochi pixel, sfocata. L'indirizzo della
@@ -13,16 +13,28 @@
 @props(['foto', 'accesso' => false, 'quadrata' => false, 'lazy' => true])
 
 @if($accesso)
+    @php($video = $foto->isVideo())
     <button type="button" data-foto data-src="{{ $foto->url() }}" data-didascalia="{{ $foto->didascalia }}" @click="apri($el)"
-        {{ $attributes->merge(['class' => 'group block w-full cursor-zoom-in overflow-hidden rounded-2xl bg-cral-navy-tint '.($quadrata ? 'aspect-square' : '')]) }}
-        aria-label="Ingrandisci la foto{{ $foto->didascalia ? ': '.$foto->didascalia : '' }}">
+        @if($video) data-tipo="{{ $foto->tipo }}" data-video="{{ $foto->videoUrl() ?? $foto->youtubeEmbedUrl() }}" @endif
+        {{ $attributes->merge(['class' => 'group relative block w-full overflow-hidden rounded-2xl bg-cral-navy-tint '.($video ? 'cursor-pointer ' : 'cursor-zoom-in ').($quadrata ? 'aspect-square' : '')]) }}
+        aria-label="{{ $video ? 'Guarda il video' : 'Ingrandisci la foto' }}{{ $foto->didascalia ? ': '.$foto->didascalia : '' }}">
         <img src="{{ $foto->miniaturaUrl() }}" alt="{{ $foto->didascalia }}" @if($lazy) loading="lazy" @endif decoding="async"
             class="block w-full transition duration-[900ms] ease-premium group-hover:scale-105 {{ $quadrata ? 'h-full object-cover' : 'h-auto' }}">
+        @if($video)
+            <span class="absolute inset-0 grid place-items-center bg-cral-navy-deep/15 transition duration-300 group-hover:bg-cral-navy-deep/30" aria-hidden="true">
+                <span class="grid h-14 w-14 place-items-center rounded-full bg-cral-red text-white shadow-lift transition duration-300 ease-premium group-hover:scale-110">
+                    <svg class="ml-1 h-6 w-6" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.8v14.4a1 1 0 001.5.86l12-7.2a1 1 0 000-1.72l-12-7.2A1 1 0 007 4.8z"/></svg>
+                </span>
+            </span>
+            @if($foto->durataLeggibile())
+                <span class="absolute bottom-2 right-2 rounded-full bg-cral-navy-deep/80 px-2 py-0.5 text-xs font-semibold tabular-nums text-white backdrop-blur" aria-hidden="true">{{ $foto->durataLeggibile() }}</span>
+            @endif
+        @endif
     </button>
 @else
     <a href="{{ route('register') }}" data-foto-riservata
         {{ $attributes->merge(['class' => 'group relative block w-full cursor-pointer overflow-hidden rounded-2xl bg-cral-navy-tint '.($quadrata ? 'aspect-square' : '')]) }}
-        aria-label="Foto riservata: iscriviti al sito o diventa socio per vederla">
+        aria-label="{{ $foto->isVideo() ? 'Video riservato' : 'Foto riservata' }}: iscriviti al sito o diventa socio per vederla">
         <img src="{{ $foto->sfocataUrl() }}" alt="" @if($lazy) loading="lazy" @endif decoding="async"
             class="block w-full scale-110 blur-md transition duration-500 ease-premium group-hover:scale-125 {{ $quadrata ? 'h-full object-cover' : 'h-auto min-h-[7rem]' }}">
         <span class="absolute inset-0 grid place-items-center bg-cral-navy-deep/10 transition duration-300 group-hover:bg-cral-navy-deep/25" aria-hidden="true">

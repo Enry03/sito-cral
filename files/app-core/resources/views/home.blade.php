@@ -180,6 +180,54 @@
         </section>
     @endif
 
+    {{-- ======================================= iniziative in convenzione --}}
+    {{-- Solo per chi ha un account approvato: scorrono da sole, si possono trascinare. --}}
+    @if($offerte->isNotEmpty())
+        <section class="overflow-hidden py-20 sm:py-28" x-data="carosello"
+            @mouseenter="pausa = true" @mouseleave="pausa = false" @focusin="pausa = true" @focusout="pausa = false" @touchstart.passive="pausa = true">
+            <div class="container-x">
+                <div class="flex flex-wrap items-end justify-between gap-4" data-reveal>
+                    <div class="max-w-xl">
+                        <p class="kicker">{{ $t->get('iniziative_etichetta') }}</p>
+                        <h2 class="mt-3 text-4xl font-bold leading-[1.05] tracking-[-0.03em] sm:text-5xl">{{ $t->get('iniziative_titolo') }}</h2>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button type="button" @click="indietro()" x-show="scorre" class="hidden h-11 w-11 place-items-center rounded-full bg-cral-navy-tint text-cral-navy transition hover:bg-cral-red hover:text-white sm:grid" aria-label="Iniziative precedenti"><svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L9.06 10l3.71 3.71a.75.75 0 11-1.06 1.06l-4.25-4.25a.75.75 0 010-1.06l4.25-4.25a.75.75 0 011.06 0z" clip-rule="evenodd"/></svg></button>
+                        <button type="button" @click="avanti()" x-show="scorre" class="hidden h-11 w-11 place-items-center rounded-full bg-cral-navy-tint text-cral-navy transition hover:bg-cral-red hover:text-white sm:grid" aria-label="Iniziative successive"><svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.17 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg></button>
+                        <a href="{{ route('iniziative.index') }}" class="btn btn-ghost btn-sm ml-1">{{ $t->get('iniziative_pulsante') }}</a>
+                    </div>
+                </div>
+
+                <div x-ref="binario" class="-mx-5 mt-10 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-6 pt-2 [scrollbar-width:none] sm:-mx-8 sm:scroll-px-8 sm:gap-6 sm:px-8 [&::-webkit-scrollbar]:hidden"
+                    role="region" aria-label="{{ $t->get('iniziative_etichetta') }}" tabindex="0">
+                    @foreach($offerte as $offerta)
+                        <div data-voce class="w-[64%] shrink-0 snap-start sm:w-[40%] md:w-[30%] lg:w-[23%]">
+                            <x-iniziativa-card :offerta="$offerta" :lazy="$loop->index > 3" />
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+    @endif
+
+    {{-- ================================================== segnalazioni --}}
+    @if($segnalazioni->isNotEmpty())
+        <section class="container-x {{ $offerte->isNotEmpty() ? 'pb-24 sm:pb-32' : 'py-20 sm:py-28' }}">
+            <div class="flex flex-wrap items-end justify-between gap-4" data-reveal>
+                <div class="max-w-xl">
+                    <p class="kicker">{{ $t->get('segnalazioni_etichetta') }}</p>
+                    <h2 class="mt-3 text-4xl font-bold leading-[1.05] tracking-[-0.03em] sm:text-5xl">{{ $t->get('segnalazioni_titolo') }}</h2>
+                </div>
+                <a href="{{ route('segnalazioni.pubbliche') }}" class="btn btn-ghost btn-sm">{{ $t->get('segnalazioni_pulsante') }}</a>
+            </div>
+            <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3" data-stagger="0.08">
+                @foreach($segnalazioni as $segnalazione)
+                    <x-segnalazione-card :segnalazione="$segnalazione" breve data-reveal />
+                @endforeach
+            </div>
+        </section>
+    @endif
+
     {{-- ========================================================= invito --}}
     <section class="cta-bg relative isolate overflow-hidden text-white">
         <x-wave flip class="absolute inset-x-0 -top-0.5 h-8 text-white sm:h-16" />

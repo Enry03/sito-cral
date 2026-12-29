@@ -1,6 +1,12 @@
 {
+  "node_modules/mediabunny/dist/modules/src/index.js": {
+    "file": "assets/index-D7t5y3gS.js",
+    "name": "index",
+    "src": "node_modules/mediabunny/dist/modules/src/index.js",
+    "isDynamicEntry": true
+  },
   "resources/css/app.css": {
-    "file": "assets/app-Dx2JlYum.css",
+    "file": "assets/app-LJCGmtDu.css",
     "src": "resources/css/app.css",
     "isEntry": true,
     "name": "app",
@@ -9,18 +15,37 @@
     ]
   },
   "resources/js/app.js": {
-    "file": "assets/app-D1HP7bxF.js",
+    "file": "assets/app-DibqESCo.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true
   },
   "resources/js/editor-testo.js": {
-    "file": "assets/editor-testo-DMdKOxei.js",
+    "file": "assets/editor-testo-BNqPQ7HB.js",
     "name": "editor-testo",
     "src": "resources/js/editor-testo.js",
     "isEntry": true,
+    "dynamicImports": [
+      "node_modules/mediabunny/dist/modules/src/index.js",
+      "resources/js/pdf.js"
+    ],
     "css": [
-      "assets/editor-testo-DZqx7PBX.css"
+      "assets/editor-testo-ORKE5ShD.css"
+    ]
+  },
+  "resources/js/pdf.js": {
+    "file": "assets/pdf-DU6-tiW-.js",
+    "name": "pdf",
+    "src": "resources/js/pdf.js",
+    "isDynamicEntry": true
+  },
+  "resources/js/visore-pdf.js": {
+    "file": "assets/visore-pdf-a6HH__V8.js",
+    "name": "visore-pdf",
+    "src": "resources/js/visore-pdf.js",
+    "isEntry": true,
+    "imports": [
+      "resources/js/pdf.js"
     ]
   }
 }

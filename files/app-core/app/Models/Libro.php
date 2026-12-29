@@ -36,17 +36,32 @@ class Libro extends Model
     }
 
     /**
-     * Aggiunge il conteggio dei prestiti in corso (serve a calcolare le copie
-     * disponibili senza una query per ogni libro).
+     * Aggiunge il conteggio delle copie occupate, in prestito o prenotate (serve a
+     * calcolare le copie disponibili senza una query per ogni libro).
      */
     public function scopeConDisponibilita(Builder $query): Builder
     {
-        return $query->withCount(['prestiti as in_prestito_count' => fn ($q) => $q->where('stato', 'in_corso')]);
+        return $query->withCount(['prestiti as in_prestito_count' => fn ($q) => $q->whereIn('stato', Prestito::ATTIVI)]);
     }
 
+    /** Libri con almeno una copia libera (né in prestito né prenotata). */
+    public function scopeDisponibili(Builder $query): Builder
+    {
+        return $query->whereRaw(
+            'copie_totali > (select count(*) from prestiti where prestiti.libro_id = libri.id and prestiti.stato in (?, ?))',
+            Prestito::ATTIVI
+        );
+    }
+
+    /** Copie in prestito o prenotate. */
     public function copieInPrestito(): int
     {
-        return $this->in_prestito_count ?? $this->prestiti()->where('stato', 'in_corso')->count();
+        return $this->in_prestito_count ?? $this->prestiti()->whereIn('stato', Prestito::ATTIVI)->count();
+    }
+
+    public function haPrestitiAttivi(): bool
+    {
+        return $this->prestiti()->whereIn('stato', Prestito::ATTIVI)->exists();
     }
 
     public function copieDisponibili(): int
@@ -73,6 +88,29 @@ class Libro extends Model
         return 'CRAL-'.str_pad(((int) $ultimo) + 1, 4, '0', STR_PAD_LEFT);
     }
 
+    /**
+     * Dà il codice CRAL ai libri che non l'hanno (es. quelli importati), in ordine di
+     * titolo, continuando la numerazione. Restituisce quanti libri sono stati numerati.
+     *
+     * @param  iterable<Libro>|null  $libri  null = tutti i libri senza codice
+     */
+    public static function assegnaPosizioni(?iterable $libri = null): int
+    {
+        $libri ??= static::query()->where(fn ($q) => $q->whereNull('posizione')->orWhere('posizione', ''))->orderBy('titolo')->get();
+        $numerati = 0;
+
+        foreach ($libri as $libro) {
+            if (filled($libro->posizione)) {
+                continue;
+            }
+
+            $libro->update(['posizione' => static::prossimaPosizione()]);
+            $numerati++;
+        }
+
+        return $numerati;
+    }
+
     public function copertinaUrl(): ?string
     {
         return $this->copertina ? asset('uploads/'.$this->copertina) : null;
@@ -81,8 +119,8 @@ class Libro extends Model
     protected static function booted(): void
     {
         static::deleting(function (Libro $libro) {
-            if ($libro->prestiti()->where('stato', 'in_corso')->exists()) {
-                throw new \RuntimeException('Il libro ha prestiti in corso: registra prima la restituzione.');
+            if ($libro->haPrestitiAttivi()) {
+                throw new \RuntimeException('Il libro è in prestito o prenotato: registra prima la restituzione o annulla la prenotazione.');
             }
         });
 

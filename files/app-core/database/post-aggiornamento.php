@@ -109,7 +109,7 @@ if (! file_exists($envPath) || ! is_writable($envPath)) {
 // ----------------------------------------------------------------- 3. foto
 echo "\n== 3. Foto ==\n";
 echo 'GD: '.(extension_loaded('gd') ? 'ok' : 'NON disponibile').' · EXIF: '.(function_exists('exif_read_data') ? 'ok' : 'NON disponibile')
-    .' · memory_limit: '.ini_get('memory_limit').' · upload_max_filesize: '.ini_get('upload_max_filesize')."\n";
+    .' · memory_limit: '.ini_get('memory_limit').' · upload_max_filesize: '.ini_get('upload_max_filesize').' · post_max_size: '.ini_get('post_max_size').' · max_input_time: '.ini_get('max_input_time')."\n";
 
 $ottimizzatore = new \App\Services\ImageOptimizer();
 

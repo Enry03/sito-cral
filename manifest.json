@@ -1,6 +1,14 @@
 {
-    "generato": "2026-12-17T15:11:21+01:00",
+    "generato": "2026-12-29T17:02:50+01:00",
     "file": {
+        "app-core/app/Filament/Forms/Components/CaricaPdf.php": {
+            "size": 3795,
+            "sha256": "998a83adef9b016e9b6b900c8e93f8c48209d0d04f778e1210098d65523de95d"
+        },
+        "app-core/app/Filament/Forms/Components/CaricaVideo.php": {
+            "size": 3348,
+            "sha256": "07f7fd56e379fc793c8b31c908e4a8d486a76986269cf14ae3f6a81bf50b2128"
+        },
         "app-core/app/Filament/Forms/Components/EditorTesto.php": {
             "size": 1621,
             "sha256": "0fa6afaea7b4e94d261a681393c3bee95f5e39560700b57d45104541881c255e"
@@ -26,8 +34,8 @@
             "sha256": "f1bb3a9179eb0ff2066bb15c0463aeb0a3dcfdaf01c64093668cd05958ffaf3d"
         },
         "app-core/app/Filament/Resources/AlbumResource/RelationManagers/FotoRelationManager.php": {
-            "size": 3589,
-            "sha256": "f58476dff370a2e37fb2196aabefa7812b12494f1f2dd758bdaa332b91f11fe5"
+            "size": 5286,
+            "sha256": "7fbb1a4589b3e3fde7a3506dd0e4547905bf9281e7652a810649efe956b11ff7"
         },
         "app-core/app/Filament/Resources/AlbumResource/RelationManagers/SottoAlbumRelationManager.php": {
             "size": 4001,
@@ -94,16 +102,16 @@
             "sha256": "26aabcaeda5bcddc823b92389fd3f3578bd69b85e20100260e861ff70947df34"
         },
         "app-core/app/Filament/Resources/FotoResource.php": {
-            "size": 8423,
-            "sha256": "46cfe73139f54ae78179a6251e8be0d58b0d79433e5f862d974eefe54fbcebef"
+            "size": 9160,
+            "sha256": "ac8e30c626c04c7a25fcead9419537fd90fc7cd717c3117146f8b69927e6f6a6"
         },
         "app-core/app/Filament/Resources/FotoResource/Pages/EditFoto.php": {
             "size": 397,
             "sha256": "7e255a3996bc8eb7ecb093e3b4118e4aea7dc8d7aeb92e81ee288dce80013364"
         },
         "app-core/app/Filament/Resources/FotoResource/Pages/ListFotos.php": {
-            "size": 812,
-            "sha256": "fc70ce75a972b9fa05923a060fe116312075cb0d469f631377d354119c46d883"
+            "size": 857,
+            "sha256": "90b1bdfe2e33f8a34a70786703f9ed6db6a318c33fc25cc2e38ab69bfc397cfc"
         },
         "app-core/app/Filament/Resources/IscrizioneAttivitaResource.php": {
             "size": 16334,
@@ -114,8 +122,8 @@
             "sha256": "7ea03ebe25e49b22ad0d21b20655faf4be74cebc1999f02119693cb8ed41d911"
         },
         "app-core/app/Filament/Resources/LibroResource.php": {
-            "size": 7117,
-            "sha256": "f6ffd158fdb7f2f28115615b548e41646d2958039098513f48446e34ba7b490f"
+            "size": 12612,
+            "sha256": "f2a42ddafbe6a9c1a9f3b29b74ba8c2168fbde79130429a8a89b3ac9e2e9c03a"
         },
         "app-core/app/Filament/Resources/LibroResource/Pages/CreateLibro.php": {
             "size": 253,
@@ -126,20 +134,40 @@
             "sha256": "d51d69dda260a1469478eabd88dc3a6b8cc8665dea2791fbe9c8c962b5be5145"
         },
         "app-core/app/Filament/Resources/LibroResource/Pages/ListLibri.php": {
-            "size": 3289,
-            "sha256": "70e99e8ca97e69d022cb38364d3a062b3fd0589ab29aac49d88dd0a1016af2da"
+            "size": 6476,
+            "sha256": "3304b669fbf3e1f0b09f1f4a161751f6ff854294cef924cb2bd1da258a06dc65"
+        },
+        "app-core/app/Filament/Resources/LibroResource/RelationManagers/PrestitiRelationManager.php": {
+            "size": 2471,
+            "sha256": "8d3889b00ed3ddb28951cfa1954c276644813a3704b1c77574d588c241ac62f4"
+        },
+        "app-core/app/Filament/Resources/OffertaResource.php": {
+            "size": 7445,
+            "sha256": "51b82b6ba205ce2170bb9d8dd7ffc091561711ca4102708f5780358251c18526"
+        },
+        "app-core/app/Filament/Resources/OffertaResource/Pages/CreateOfferta.php": {
+            "size": 511,
+            "sha256": "b515930f4af0a7624c8938405f34a361ebab9cbe32530b4e9bcf54ab47c2337d"
+        },
+        "app-core/app/Filament/Resources/OffertaResource/Pages/EditOfferta.php": {
+            "size": 814,
+            "sha256": "88a5ef9d8e8a27b2fed19e12b2277a34e31a9df480d1cf3de3ec7a3affffdd62"
+        },
+        "app-core/app/Filament/Resources/OffertaResource/Pages/ListOfferte.php": {
+            "size": 637,
+            "sha256": "cb7d32186af699085cb653c660b6555388979798d7f3f1ffe26ea66e530a5f1b"
         },
         "app-core/app/Filament/Resources/PrestitoResource.php": {
-            "size": 8702,
-            "sha256": "d1dcab158819214d2f3e194d9d5a09d1a5bf980b4cd462b6b788fe229910f41a"
+            "size": 17311,
+            "sha256": "acf2888310361dd158d3e7e17f2916e815fe571c0ac4fc6bd293c15925e51e35"
         },
         "app-core/app/Filament/Resources/PrestitoResource/Pages/CreatePrestito.php": {
             "size": 1411,
             "sha256": "ea5341e1e4aa1d9fc5b940724b31d192acd02c6c73febabc133b0abc96af0d17"
         },
         "app-core/app/Filament/Resources/PrestitoResource/Pages/ListPrestiti.php": {
-            "size": 463,
-            "sha256": "2cd15f4d20d458bc8c3cf8ef2d91cc6ea56e8749567667752eb26dc958244fa8"
+            "size": 5370,
+            "sha256": "061b5e5b36a560c3c6888e961bff3e237ca196b59ad7326a7f9fd8585ba55787"
         },
         "app-core/app/Filament/Resources/RichiestaResource.php": {
             "size": 11665,
@@ -150,16 +178,16 @@
             "sha256": "293128d487904aeb755931256c3033ea599a6384f40e82cc2081f0215e74d085"
         },
         "app-core/app/Filament/Resources/SegnalazioneResource.php": {
-            "size": 10656,
-            "sha256": "caabc34bdcf7c6af53f43a41a399c197b75bc9b5512bac730b0d9f1a8ba57018"
+            "size": 16453,
+            "sha256": "6a393096855db365f934064116bb9b485809782f0569a1499fae6a57a417421d"
         },
         "app-core/app/Filament/Resources/SegnalazioneResource/Pages/ListSegnalazioni.php": {
             "size": 474,
             "sha256": "91b522b11edd2d4412a83687d2d6abce485c4c7ee49c4c8cbe80fe6fbd37d1aa"
         },
         "app-core/app/Filament/Resources/SegnalazioneResource/Pages/ViewSegnalazione.php": {
-            "size": 1444,
-            "sha256": "e4c9ed4430037ce2dea00062fa3be185ac6db4d17139ea298e8b808fb1e8618f"
+            "size": 1517,
+            "sha256": "969e861bdf491f14e7ef56fcf2ecc72c5c8ed3b38182a76264f34ca5b05adafc"
         },
         "app-core/app/Filament/Resources/UserResource.php": {
             "size": 13272,
@@ -178,8 +206,8 @@
             "sha256": "6fb2f8de6d768e7b71a3ddfc4acba1dac8730528e875c29fe888670dd072d2a0"
         },
         "app-core/app/Filament/Support/AzioniGalleria.php": {
-            "size": 8840,
-            "sha256": "25035187bd1d38d4ac5e18bff557b7cadc289e46444fbf504402034d19855c25"
+            "size": 12880,
+            "sha256": "321c42a4031bd852072b2844fef21151f54dcd4a777bf32c2124a123d9be9919"
         },
         "app-core/app/Filament/Support/CampiIscrizioneForm.php": {
             "size": 3677,
@@ -253,17 +281,25 @@
             "size": 471,
             "sha256": "0c889f4498a3172e6540b5a7f461acdd10babc2d821f9979bcda860f29849248"
         },
+        "app-core/app/Http/Controllers/EtichetteLibriController.php": {
+            "size": 1388,
+            "sha256": "cad29981e0fbb8e70ebc74f63951654dd558d6bf5f020c6f1ce56ef9deffd049"
+        },
         "app-core/app/Http/Controllers/FotoController.php": {
             "size": 1757,
             "sha256": "8ea985811ccbe46dd5675caeaac653a1089cc2b705bafb04f5571800efe8f2ce"
         },
         "app-core/app/Http/Controllers/HomeController.php": {
-            "size": 692,
-            "sha256": "64018f31f28443389bd693d8cc7d1ef1fd7389a27ee67ddb1973fb046017decc"
+            "size": 1105,
+            "sha256": "d75311ef4add779b038973e248d614e8cdb326d973b83680b6fd183620387471"
+        },
+        "app-core/app/Http/Controllers/IniziativeController.php": {
+            "size": 1646,
+            "sha256": "16bc9dfc3183e0aba74855c8f766600c6f9e8ce324ddde69783d548dbdc86109"
         },
         "app-core/app/Http/Controllers/LibreriaController.php": {
-            "size": 3268,
-            "sha256": "20690f059b8a78cbb54aaa7d9c9b7ebb00c15238ba1d9e49e2af6074d037a4c0"
+            "size": 4007,
+            "sha256": "fc8060450560ba2ec2f9431571057edd8584fc81ec3f02c4f408c289e2aac454"
         },
         "app-core/app/Http/Controllers/PagamentoAttivitaController.php": {
             "size": 3641,
@@ -288,6 +324,10 @@
         "app-core/app/Http/Controllers/SegnalazioneController.php": {
             "size": 6916,
             "sha256": "622a3af429103b1708fe8d6fe05f52538b2a58607214d42f5409991016797774"
+        },
+        "app-core/app/Http/Controllers/SegnalazioniPubblicheController.php": {
+            "size": 938,
+            "sha256": "9200c9e12f7c1a5284d2acf8bee0943b4e5278e388c84b393e5c36416070d282"
         },
         "app-core/app/Http/Controllers/TesseraVerificaController.php": {
             "size": 1510,
@@ -325,6 +365,10 @@
             "size": 902,
             "sha256": "bb099857b1f7063b349bd6d4cc5d203292b0508d668886161a8dff65ad6c522c"
         },
+        "app-core/app/Mail/NuovaPrenotazioneLibro.php": {
+            "size": 943,
+            "sha256": "5f5f9629c020202fec0715bc1b0cdc5cc2a06473b01a89b3b51e1b32bed054d7"
+        },
         "app-core/app/Mail/NuovaRichiestaIscrizione.php": {
             "size": 1180,
             "sha256": "9788193bfe82d3d74c669f578aeb4e387d4c93b5002533fafd95bc32b012e0f8"
@@ -348,6 +392,10 @@
         "app-core/app/Mail/SocioApprovatoInAttesaPagamento.php": {
             "size": 745,
             "sha256": "ffa50c527157df82e16d8debf0967dd054efc2928955dc663fea2ad348c36148"
+        },
+        "app-core/app/Mail/SollecitoRestituzione.php": {
+            "size": 1034,
+            "sha256": "cd1fb56c50f6606dbe16de5e9303280894161417f8bd9285d43437a6fbc1fe24"
         },
         "app-core/app/Mail/TesseraApprovata.php": {
             "size": 1084,
@@ -374,8 +422,8 @@
             "sha256": "403b8ca6bdc643b423c754c52f554ba425406d7e95d2345ed3f7aa308aa88845"
         },
         "app-core/app/Models/Foto.php": {
-            "size": 3625,
-            "sha256": "ee13eef8c163400f6d4cd9771f2908601a2d129175e17d5637bb2ba123ab1caa"
+            "size": 6077,
+            "sha256": "74d1ae42f59eff69fa4608c16bb70b1fcc9ae10284d69bca27d2bdebd05bb71c"
         },
         "app-core/app/Models/Impostazione.php": {
             "size": 196,
@@ -386,16 +434,20 @@
             "sha256": "ec078696fcca15d1bb92a3070d418949bea6d5a602e9dad03cd4e05908c420c3"
         },
         "app-core/app/Models/Libro.php": {
-            "size": 2581,
-            "sha256": "798733c3f2a75d89167de10961baaf2be765418a01ae2120b55597bf9d34499d"
+            "size": 3938,
+            "sha256": "5d54f11894d71be0cad2001c40b8fabb65e760263fddb9e819c0475be5e0caef"
+        },
+        "app-core/app/Models/Offerta.php": {
+            "size": 3260,
+            "sha256": "973c241b03c32da3c8d62e0d11b505c4466a0ad917f0a76ee0f00b289e6d780b"
         },
         "app-core/app/Models/Prestito.php": {
-            "size": 2732,
-            "sha256": "5f8e55804aa2e0c761fe750e43d44ae68567d9a2bea3d264bd3cacb19ea9dd59"
+            "size": 5289,
+            "sha256": "cbabb6d5b412f5fe3248bf53ee845f124f46d0a14e67670e894a19905c894dda"
         },
         "app-core/app/Models/Segnalazione.php": {
-            "size": 2816,
-            "sha256": "245b0459779a159adbb66deb79e10500e206ade53e7cc7d3689d84ee8732e654"
+            "size": 4421,
+            "sha256": "480e17126d9def838cfc3bab61ba3a2820e9498f1ddd32fbdc7739c2123ef02f"
         },
         "app-core/app/Models/User.php": {
             "size": 13947,
@@ -430,16 +482,20 @@
             "sha256": "1fefcde31ab20ab8ad6e2db664ca5152522ab522b34299092b803316ded9f3e0"
         },
         "app-core/app/Services/LibraryThingImporter.php": {
-            "size": 10723,
-            "sha256": "85880f1480e12c3f64c72fb18647e4ff582ae260b3789786449185ed0d8ad3e8"
+            "size": 10882,
+            "sha256": "b1bfabafaa8387fa54e5046c020ab8eb7cb9890ee7d97fe63637407c40e0e57f"
         },
         "app-core/app/Services/OperazioneNonConsentita.php": {
             "size": 268,
             "sha256": "f07902fc677ee654009dada7ee26164f30d0ccecc18ad8d2b1fa477942b2a836"
         },
         "app-core/app/Services/PrestitoService.php": {
-            "size": 2355,
-            "sha256": "e79b9325d12aba6a36910195d31d24e5cf03cd1137dfce07e74f9ac911500017"
+            "size": 5675,
+            "sha256": "072c961302dbb0983f686549d4a7949a29ea7b68d9d99090ceca4b5f0b6f37f7"
+        },
+        "app-core/app/Services/RegoleLibreria.php": {
+            "size": 2325,
+            "sha256": "783d60e2579086dc47f9e976cf83f8ee3be5f09d3964a9f531c9484b2491669e"
         },
         "app-core/app/Services/RichiesteIscrizioneService.php": {
             "size": 5918,
@@ -450,12 +506,16 @@
             "sha256": "7544ced618186f1f965176c37a232de81c94862c2640baf8a2ab4467c86cd801"
         },
         "app-core/app/Services/TestiHome.php": {
-            "size": 7347,
-            "sha256": "331ddee314cbb218740362ba1497ed0cbb1e831e1a13889410310545514690e6"
+            "size": 8032,
+            "sha256": "877ad3f8b327e0838d9ee8d2438ab686f0fb4ed2d627b84ae42bb3a482d101e2"
+        },
+        "app-core/app/Services/VideoGalleria.php": {
+            "size": 3686,
+            "sha256": "d5954a5dccc6eafb362693422c0434c0f030c1d96cc0bbcdfb44950e65dd64b9"
         },
         "app-core/app/Support/HtmlSicuro.php": {
-            "size": 3897,
-            "sha256": "a7ac55870bc7333928d71c55db8698af1e5542c4cee6bed83ac2d1a27356de1c"
+            "size": 6137,
+            "sha256": "a732ed9b983cc422c542809a686bd3ba25d5e59dde00723ddff8eb27ff3cb4b8"
         },
         "app-core/app/Support/Iban.php": {
             "size": 1378,
@@ -490,8 +550,8 @@
             "sha256": "b8bcf382283330b94c0a602ff06452de819041ea709e28eea5065d51d1d7d085"
         },
         "app-core/config/cral.php": {
-            "size": 2732,
-            "sha256": "c97b942aea236391af3e0e6a537aba20f314c449d9cac2e3d2b9d912be2fb255"
+            "size": 2998,
+            "sha256": "2a9741bc4971df11142ac68b5323bef0eb285bbb40db4ffb6dd2174b18a44ef6"
         },
         "app-core/config/database.php": {
             "size": 6982,
@@ -500,6 +560,10 @@
         "app-core/config/filesystems.php": {
             "size": 2606,
             "sha256": "ed2ecf0ae3605a10c58d5712ca1a061dc0eeb912a627a36add75e2c9c3a476ad"
+        },
+        "app-core/config/livewire.php": {
+            "size": 768,
+            "sha256": "2335e713645fedaec63b1d581a88bb8031a6ac8959b42ce17c5ebf267bdc5883"
         },
         "app-core/config/logging.php": {
             "size": 4340,
@@ -609,9 +673,13 @@
             "size": 3618,
             "sha256": "730ff909920a02f04c85e5136b9fa37c9a49a46eea903ec7c2af1e57316928f5"
         },
+        "app-core/database/migrations/2026_12_29_100000_prenotazioni_libri_video_offerte_segnalazioni_pubbliche.php": {
+            "size": 3498,
+            "sha256": "ce0363d3168116608e87b3fff045845c81f2e7e3261fd9b2a320f3a53509915e"
+        },
         "app-core/database/post-aggiornamento.php": {
-            "size": 12884,
-            "sha256": "6453f496a7ec7d25f1478fcdcde101ce5111e9517b8c9d68f609ce5b61cfa760"
+            "size": 12980,
+            "sha256": "b9f62ea2cdadb22849355e6d72d4a61df322ef16abe088f276e98bfd8f06c629"
         },
         "app-core/lang/it.json": {
             "size": 3006,
@@ -706,8 +774,8 @@
             "sha256": "8a774541c3d1c01a32aa64491c11523b9d1664c9d3bf1f615f8e7053e19d59bd"
         },
         "app-core/resources/views/components/foto-miniatura.blade.php": {
-            "size": 2656,
-            "sha256": "04605eedf68daccd85b3c10534b1a57c95132834f9c21fbf8e81dfab2dd71c9d"
+            "size": 3866,
+            "sha256": "d8a7ec387136df7cfff25501eba3be0b9fe731721b6196a1f0f504790f0abdb2"
         },
         "app-core/resources/views/components/foto-riservate-avviso.blade.php": {
             "size": 1784,
@@ -716,6 +784,10 @@
         "app-core/resources/views/components/foto-riservate-popup.blade.php": {
             "size": 2989,
             "sha256": "b426ed5dbb75aa57b447f0a2fd20dba8e865ebb6414e94bf16676e868c26ce89"
+        },
+        "app-core/resources/views/components/iniziativa-card.blade.php": {
+            "size": 2285,
+            "sha256": "8bcd7462aefac2eb51bdef1c6f212209669b7ff51359704a6d0a0820a610db79"
         },
         "app-core/resources/views/components/input-error.blade.php": {
             "size": 243,
@@ -726,8 +798,8 @@
             "sha256": "c3b392e92450ceb614b89e50f587a9e187bb2f907110663764a1e15deccf9b10"
         },
         "app-core/resources/views/components/lightbox.blade.php": {
-            "size": 2846,
-            "sha256": "41e709a69e1214ad955e2f8cce74b6277874843459ea15b54e531af3db83f6eb"
+            "size": 3921,
+            "sha256": "9d5544569b9844f7a6d0416268e480a6bceb68ce9c57725e6ebb6844b5bd61bd"
         },
         "app-core/resources/views/components/modal.blade.php": {
             "size": 3168,
@@ -756,6 +828,10 @@
         "app-core/resources/views/components/secondary-button.blade.php": {
             "size": 110,
             "sha256": "a55ca815a842ef0ad648889b2419c3910374491d0d0703ad6c017bbdb2a85028"
+        },
+        "app-core/resources/views/components/segnalazione-card.blade.php": {
+            "size": 2649,
+            "sha256": "e89c8327ce9e073458c5903d35fd4434cc4617d54d94061bf365ccdae99e107b"
         },
         "app-core/resources/views/components/tessera-pagamento.blade.php": {
             "size": 7603,
@@ -801,6 +877,10 @@
             "size": 1876,
             "sha256": "eb88e91f4b3a203b614216871f38eac4e5435e8b889d1863e65ca8765747f533"
         },
+        "app-core/resources/views/emails/nuova-prenotazione-libro.blade.php": {
+            "size": 2602,
+            "sha256": "1e856ef6afc0d63fb0d8c0acdc98f94201388cd65279c18e64b4eff7d677a031"
+        },
         "app-core/resources/views/emails/nuova-richiesta.blade.php": {
             "size": 3834,
             "sha256": "6cb1acb28131dcb55e0b389e6fcb78754693636aadbb4e558d579e611ad735b5"
@@ -821,6 +901,10 @@
             "size": 1957,
             "sha256": "c15f976851db4e0ca790c42615dcd509da49ff4ba66271f833e496aeb47764a6"
         },
+        "app-core/resources/views/emails/sollecito-restituzione.blade.php": {
+            "size": 2186,
+            "sha256": "c5057a20d66c2668c943d6aa2b7f5d3b65b91bb0194bc57761e64ca60af66286"
+        },
         "app-core/resources/views/emails/tessera-approvata.blade.php": {
             "size": 3297,
             "sha256": "2ca3fe6218f387cba9140bdfee9e5f588f35358c2d2e6b3f31a9fed55187dbde"
@@ -829,9 +913,17 @@
             "size": 303,
             "sha256": "e2767ea3275389ff2031b34444365543923018d49a6348453ff43e7b1138e8c5"
         },
+        "app-core/resources/views/filament/forms/carica-pdf.blade.php": {
+            "size": 2699,
+            "sha256": "e343c3c05a867b50372276a8ab288133db56759bf5ad042312736581608d0509"
+        },
+        "app-core/resources/views/filament/forms/carica-video.blade.php": {
+            "size": 1855,
+            "sha256": "ed514ba3a1c103aa4066396e0b9a7acae2fed5816b2a68d3ac8b6044f4aef99f"
+        },
         "app-core/resources/views/filament/forms/editor-testo.blade.php": {
-            "size": 7464,
-            "sha256": "4c060202a56241f7949a92448f0661ef416c141671f20483cabebe80792110dc"
+            "size": 10056,
+            "sha256": "98218d24a2d8653fb23a19b21960fd3c7ce9d7ab868aee4fb3828f84e74dd5d5"
         },
         "app-core/resources/views/filament/pages/dati-azienda.blade.php": {
             "size": 240,
@@ -850,8 +942,16 @@
             "sha256": "791ea22d186daa81b70d780b4d6224aa7bcab24e49c9f33e1c70776dccb9300b"
         },
         "app-core/resources/views/home.blade.php": {
-            "size": 14597,
-            "sha256": "ee4268a1b6c986fbfa70360dcf5f34c87a03b849b6a9149109a0779cedac9df5"
+            "size": 18616,
+            "sha256": "fb46dca9f9a3066dfd4714730efa6af1371e3b5dedbde20ee504aab08f81505e"
+        },
+        "app-core/resources/views/iniziative/index.blade.php": {
+            "size": 1103,
+            "sha256": "d7f24960c2e90a609d368b91b335315d10fd7877122f3edb7cc7cd76174ed28e"
+        },
+        "app-core/resources/views/iniziative/show.blade.php": {
+            "size": 3045,
+            "sha256": "2dafaa8ef99aea0783bee65585e7628ee902542524836a5554bf8a0d187039d4"
         },
         "app-core/resources/views/layouts/guest.blade.php": {
             "size": 1624,
@@ -866,20 +966,24 @@
             "sha256": "c9b15b0aa189504e7459569035f1aac06ed0c965376df925f732dfceb86ace01"
         },
         "app-core/resources/views/layouts/public.blade.php": {
-            "size": 11722,
-            "sha256": "6d6223f184b36e345d13e8ec2721c5594a8f10b8f4863766d39b12f557ec81d9"
+            "size": 11769,
+            "sha256": "815f451c3338871666bfa1bde6c3eb1489f727b8a5da9bf785c305260e9e55c0"
         },
         "app-core/resources/views/libreria/index.blade.php": {
-            "size": 4720,
-            "sha256": "595dd04fa584872e6417c017a3da80fe3750aebc25d83749735535c07732c416"
+            "size": 4732,
+            "sha256": "ed5e61de4eeb7261e6b9a07769aaff85fcffc76282bfb25f8e5797c785285d3b"
         },
         "app-core/resources/views/libreria/prestiti.blade.php": {
-            "size": 2543,
-            "sha256": "da97f940cb431b99f94b0d730e3ca7252df5182f2c284048a9f862d02028d74f"
+            "size": 4372,
+            "sha256": "f2184402be664f9207cf1bdeb01263195c9cd54fe142e532f142aee6c8648a7a"
         },
         "app-core/resources/views/libreria/show.blade.php": {
-            "size": 5469,
-            "sha256": "274e437a124f59f5ff06fc2f809626708a6eb8ee17026b876310eaeeea91bfd8"
+            "size": 7090,
+            "sha256": "93474a7aebb2313196db76c45191f78742a13efcd83a22bf3be8d5e74be27f28"
+        },
+        "app-core/resources/views/pannello/etichette-libri.blade.php": {
+            "size": 5298,
+            "sha256": "2ebd94c06f8f3177d49f1dcf56ff7d9bccfef4785840653198eccbece764e86f"
         },
         "app-core/resources/views/privacy.blade.php": {
             "size": 5951,
@@ -905,6 +1009,10 @@
             "size": 12464,
             "sha256": "155a9ab45d4d463578cab7534d080671e855b61fc5fb01a8339baaf52287af5c"
         },
+        "app-core/resources/views/segnalazioni/pubbliche.blade.php": {
+            "size": 1328,
+            "sha256": "6362662d26c90f9d5a663761a853c0352a5598482afd648fa8ef8b012de7600a"
+        },
         "app-core/resources/views/socio/richiesta.blade.php": {
             "size": 4767,
             "sha256": "1c62ab08434aacedc508e38c1c43e8f9a379c284e4bb8911ca5025262f744861"
@@ -926,28 +1034,44 @@
             "sha256": "9adccc33e7dd400683e434774077c7fdb2f299c5712cedf16a43fdf56f2850fa"
         },
         "app-core/routes/web.php": {
-            "size": 7694,
-            "sha256": "62db9d32e7ced52deb97ebac7d964838b2ac540855dc77f7a9df76f6163b2efd"
+            "size": 9219,
+            "sha256": "759a43a6c09baf9b669c2a81111e7e7d3fc39bfecbed7b181490665de5364f39"
         },
-        "build/assets/app-D1HP7bxF.js": {
-            "size": 56216,
-            "sha256": "bf9e851264ba1e52be49428c6a1798d8d080a4174ea3a27573c7d9eff51d9e7e"
+        "build/assets/app-DibqESCo.js": {
+            "size": 57044,
+            "sha256": "038f8af962b996f2088947ad306520e8a7e5d4e70b19774ab377b18866f9b8d9"
         },
-        "build/assets/app-Dx2JlYum.css": {
-            "size": 74943,
-            "sha256": "3bcdd9d5ec2df7ed901bd6e15380e8089ea01bb31ddadcea0bb48654be0edfa0"
+        "build/assets/app-LJCGmtDu.css": {
+            "size": 77404,
+            "sha256": "6a0e0e785dccb0d61b9e7c779f16ceea874f419c31a7f2b6f2bdaaebce753c43"
         },
-        "build/assets/editor-testo-DMdKOxei.js": {
-            "size": 455505,
-            "sha256": "b950dfe36789e4496ef80189bbb338c5997a62f121b8d72575fe84f01afb023c"
+        "build/assets/editor-testo-BNqPQ7HB.js": {
+            "size": 464641,
+            "sha256": "9d9958ccc4505a48b4ca18ecafe800aa0356304b9b669e83a50d7fd885182f5d"
         },
-        "build/assets/editor-testo-DZqx7PBX.css": {
-            "size": 3811,
-            "sha256": "22700cfb7b766b976e540c90833dd312fd41ab8c70cdf5988f8e9427b56037c5"
+        "build/assets/editor-testo-ORKE5ShD.css": {
+            "size": 7393,
+            "sha256": "c21ec4fad7a6b55fbede47808c2d3cf6fee9fded4002922ccfc6e71142551a3e"
+        },
+        "build/assets/index-D7t5y3gS.js": {
+            "size": 626633,
+            "sha256": "e8bd883d7a8a9477d0ebf748a8b161c5fd181c428a76477484aad77391230a73"
+        },
+        "build/assets/pdf-DU6-tiW-.js": {
+            "size": 459568,
+            "sha256": "0774d629d0ec80df88498010f06c06f5eb2c93e7dd53c652afec29ec15bde10f"
+        },
+        "build/assets/pdf.worker-D_DsRYDa.js": {
+            "size": 1076492,
+            "sha256": "6517dadd3fe71fbd76687eb5b27316215bb821ec424baf246a954987f513c4ad"
+        },
+        "build/assets/visore-pdf-a6HH__V8.js": {
+            "size": 1663,
+            "sha256": "7bfacefbc90a1e8cf9c1da1ba977929ea34fbf756f0b5aceaac0df2101320394"
         },
         "build/manifest.json": {
-            "size": 571,
-            "sha256": "5f7eb4ff75a7beeb30a04b92b6e0c7e12a7022feb0753ba037450679e272cd72"
+            "size": 1276,
+            "sha256": "a9d66d057f85546cb0547b041abd305775ff79a879f791ebc815087d2183c5cf"
         },
         "favicon.ico": {
             "size": 0,

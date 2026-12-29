@@ -52,6 +52,16 @@ class TestiHome
             'attivita_titolo' => ['Titolo', 'Un assaggio di cosa facciamo insieme', 'riga', 80],
             'attivita_pulsante' => ['Pulsante', 'Vedi tutte', 'riga', 40],
         ],
+        'Iniziative in convenzione (solo con account)' => [
+            'iniziative_etichetta' => ['Etichetta sopra il titolo', 'Iniziative in convenzione', 'riga', 60],
+            'iniziative_titolo' => ['Titolo', 'Viaggi e offerte riservati a voi', 'riga', 80],
+            'iniziative_pulsante' => ['Pulsante', 'Vedi tutte', 'riga', 40],
+        ],
+        'Segnalazioni (solo con account)' => [
+            'segnalazioni_etichetta' => ['Etichetta sopra il titolo', 'Segnalazioni', 'riga', 60],
+            'segnalazioni_titolo' => ['Titolo', 'Dai soci, per i soci', 'riga', 80],
+            'segnalazioni_pulsante' => ['Pulsante', 'Tutte le segnalazioni', 'riga', 40],
+        ],
         'Invito in fondo alla pagina' => [
             'invito_titolo' => ['Titolo', 'Diventa socio del CRAL', 'riga', 80],
             'invito_testo' => ['Testo', 'Iscriviti in pochi minuti: dopo l\'approvazione trovi la tessera nel tuo account, con documenti, libreria e iscrizioni alle attività.', 'paragrafo', 400],

@@ -59,11 +59,34 @@
                 </button>
             </div>
 
-            <div class="editor-testo-gruppo">
+            <div class="editor-testo-gruppo editor-testo-griglia-contenitore" x-on:click.outside="griglia = false" x-on:keydown.escape="griglia = false">
                 <button type="button" class="editor-testo-pulsante" title="Inserisci una tabella" aria-label="Inserisci una tabella"
-                    x-bind:aria-pressed="attivo('table')" x-on:click="inserisciTabella()">
+                    x-bind:aria-pressed="griglia" x-bind:aria-expanded="griglia" x-on:click="apriGriglia()">
                     <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="13" rx="1.5"/><path d="M2.5 8h15M2.5 12.3h15M7.5 3.5v13M12.5 3.5v13"/></svg>
                 </button>
+
+                {{-- Scelta della grandezza: si passa sopra la griglia (come in Word) o si scrivono i numeri --}}
+                <div class="editor-testo-griglia" x-show="griglia" x-cloak x-transition.opacity.duration.100ms>
+                    <p class="editor-testo-griglia-titolo">Tabella <strong x-text="righeScelte + ' × ' + colonneScelte"></strong> <span>(righe × colonne)</span></p>
+                    <div class="editor-testo-griglia-celle" role="grid" aria-label="Scegli righe e colonne">
+                        <template x-for="r in 8" :key="'r' + r">
+                            <div class="editor-testo-griglia-riga">
+                                <template x-for="c in 8" :key="'c' + r + '-' + c">
+                                    <button type="button" tabindex="-1"
+                                        x-bind:class="{ 'scelta': r <= righeScelte && c <= colonneScelte }"
+                                        x-bind:aria-label="r + ' righe per ' + c + ' colonne'"
+                                        x-on:mouseenter="sopraCella(r, c)" x-on:focus="sopraCella(r, c)"
+                                        x-on:click="inserisciTabella(r, c)"></button>
+                                </template>
+                            </div>
+                        </template>
+                    </div>
+                    <div class="editor-testo-griglia-numeri">
+                        <label>Righe <input type="number" min="1" max="50" x-model.number="righeScelte" x-on:keydown.enter.prevent="inserisciTabella()"></label>
+                        <label>Colonne <input type="number" min="1" max="12" x-model.number="colonneScelte" x-on:keydown.enter.prevent="inserisciTabella()"></label>
+                        <button type="button" x-on:click="inserisciTabella()">Inserisci</button>
+                    </div>
+                </div>
             </div>
 
             <div class="editor-testo-gruppo">
@@ -80,12 +103,17 @@
 
         {{-- Comandi della tabella: compaiono quando il cursore è dentro una tabella --}}
         <div class="editor-testo-tabella" x-show="attivo('table')" x-cloak>
-            <button type="button" x-on:click="rigaSotto()">+ Riga</button>
-            <button type="button" x-on:click="colonnaDestra()">+ Colonna</button>
+            <button type="button" x-on:click="rigaSopra()">+ Riga sopra</button>
+            <button type="button" x-on:click="rigaSotto()">+ Riga sotto</button>
+            <button type="button" x-on:click="colonnaSinistra()">+ Colonna a sinistra</button>
+            <button type="button" x-on:click="colonnaDestra()">+ Colonna a destra</button>
             <button type="button" x-on:click="eliminaRiga()">− Riga</button>
             <button type="button" x-on:click="eliminaColonna()">− Colonna</button>
+            <button type="button" x-on:click="uniscioDividi()" title="Seleziona più celle trascinando il mouse, poi premi qui per unirle (o per dividere una cella unita)">Unisci / dividi celle</button>
             <button type="button" x-on:click="intestazione()">Riga di intestazione sì/no</button>
+            <button type="button" x-on:click="larghezzeUguali()">Colonne uguali</button>
             <button type="button" class="pericolo" x-on:click="eliminaTabella()">Elimina tabella</button>
+            <p class="editor-testo-suggerimento">Per allargare o stringere una colonna trascina il suo bordo destro.</p>
         </div>
 
         <div x-ref="area"></div>
