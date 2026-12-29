@@ -262,6 +262,23 @@ if ($rimossi > 0) {
 // 4c. Pulizia: file grafici/JavaScript di versioni precedenti (solo se quelli nuovi sono tutti a posto).
 if ($problemi === 0 && $referenziati !== [] && is_dir($pubblico('build/assets'))) {
     $tenuti = array_map(fn ($file) => basename($file), $referenziati);
+
+    // Si tengono anche i file che Vite non elenca ma che gli script caricano da soli
+    // (es. il "worker" di pdf.js) e quelli importati dagli stili (immagini, caratteri).
+    foreach ($manifest as $voce) {
+        foreach ($voce['assets'] ?? [] as $file) {
+            $tenuti[] = basename($file);
+        }
+    }
+
+    foreach ($tenuti as $file) {
+        if (str_ends_with($file, '.js') && is_file($pubblico('build/assets/'.$file))
+            && preg_match_all('/[\w.-]+\.(?:js|mjs|css|wasm|woff2?|png|jpe?g|svg|webp)/', (string) file_get_contents($pubblico('build/assets/'.$file)), $trovati)) {
+            $tenuti = array_merge($tenuti, $trovati[0]);
+        }
+    }
+
+    $tenuti = array_unique($tenuti);
     $eliminati = 0;
 
     foreach (glob($pubblico('build/assets').'/*') ?: [] as $file) {

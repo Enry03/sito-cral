@@ -1,5 +1,5 @@
 {
-    "generato": "2026-12-29T17:02:50+01:00",
+    "generato": "2026-12-29T17:04:27+01:00",
     "file": {
         "app-core/app/Filament/Forms/Components/CaricaPdf.php": {
             "size": 3795,
@@ -678,8 +678,8 @@
             "sha256": "ce0363d3168116608e87b3fff045845c81f2e7e3261fd9b2a320f3a53509915e"
         },
         "app-core/database/post-aggiornamento.php": {
-            "size": 12980,
-            "sha256": "b9f62ea2cdadb22849355e6d72d4a61df322ef16abe088f276e98bfd8f06c629"
+            "size": 13711,
+            "sha256": "ff1f2b36eee47ddab4e7c940a17569b17ada591dae9cbd1b7a3566ae74227862"
         },
         "app-core/lang/it.json": {
             "size": 3006,
